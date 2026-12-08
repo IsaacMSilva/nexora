@@ -6,7 +6,8 @@ import type { Config } from '../config.ts';
 import { transaction, type DB } from '../db.ts';
 import { HttpError, notFound } from '../errors.ts';
 import { currentUser } from '../middleware/auth.ts';
-import { parseCsv } from '../analytics/csv.ts';
+import { parseFile } from '../analytics/csv.ts';
+import { isSpreadsheet } from '../analytics/spreadsheet.ts';
 import type { ColumnProfile } from '../analytics/profile.ts';
 import { querySchema, runQuery, type QueryResult } from '../analytics/query.ts';
 
@@ -58,6 +59,16 @@ export function csvCell(v: unknown): string {
   return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+/**
+ * O multer pode entregar o nome do arquivo com os bytes UTF-8 lidos como latin1
+ * ("relatÃ³rio.xlsx"). Só corrige quando a releitura em UTF-8 é válida.
+ */
+export function fixFilename(name: string): string {
+  if (/[^\x00-\xff]/.test(name)) return name;
+  const decoded = Buffer.from(name, 'latin1').toString('utf8');
+  return decoded.includes('�') ? name : decoded;
+}
+
 export function toCsv(result: QueryResult): string {
   const lines = [result.columns.map((c) => csvCell(c.label)).join(',')];
   for (const row of result.rows) lines.push(result.columns.map((c) => csvCell(row[c.key])).join(','));
@@ -70,8 +81,8 @@ export function datasetRoutes(db: DB, config: Config) {
     storage: multer.memoryStorage(),
     limits: { fileSize: config.MAX_UPLOAD_MB * 1024 * 1024, files: 1 },
     fileFilter: (_req, file, cb) => {
-      if (/\.(csv|tsv|txt)$/i.test(file.originalname)) cb(null, true);
-      else cb(new HttpError(400, 'invalid_file', 'Envie um arquivo .csv, .tsv ou .txt.'));
+      if (/\.(csv|tsv|txt)$/i.test(file.originalname) || isSpreadsheet(file.originalname)) cb(null, true);
+      else cb(new HttpError(400, 'invalid_file', 'Envie uma planilha do Excel (.xlsx, .xls, .xlsb, .xlsm), do LibreOffice (.ods) ou um arquivo .csv, .tsv ou .txt.'));
     },
   });
 
@@ -84,8 +95,9 @@ export function datasetRoutes(db: DB, config: Config) {
 
   router.post('/', upload.single('file'), (req, res) => {
     const user = currentUser(req);
-    if (!req.file) throw new HttpError(400, 'missing_file', 'Selecione um arquivo CSV.');
-    const { columns, rows } = parseCsv(req.file.buffer, config.MAX_ROWS);
+    if (!req.file) throw new HttpError(400, 'missing_file', 'Selecione uma planilha ou um arquivo CSV.');
+    req.file.originalname = fixFilename(req.file.originalname);
+    const { columns, rows, sheet } = parseFile(req.file.buffer, req.file.originalname, config.MAX_ROWS);
     const filename = req.file.originalname.slice(0, 200);
     const name = (typeof req.body?.name === 'string' && req.body.name.trim()) || filename.replace(/\.[^.]+$/, '');
     const id = randomUUID();
@@ -97,7 +109,7 @@ export function datasetRoutes(db: DB, config: Config) {
       const insert = db.prepare('INSERT INTO dataset_rows (dataset_id, idx, data) VALUES (?, ?, ?)');
       rows.forEach((r, i) => insert.run(id, i, JSON.stringify(r)));
     });
-    req.log?.info({ datasetId: id, rows: rows.length, columns: columns.length }, 'dataset importado');
+    req.log?.info({ datasetId: id, rows: rows.length, columns: columns.length, sheet }, 'dataset importado');
     res.status(201).json({ dataset: getOwnedDataset(db, user.id, id) });
   });
 

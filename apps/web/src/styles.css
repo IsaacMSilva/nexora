@@ -316,6 +316,17 @@ a:hover > .logo svg { transform: rotate(-8deg) scale(1.06); }
 .drop-text { display: grid; gap: 4px; }
 .drop-text strong { font-size: 1.1rem; font-weight: 650; }
 .drop-text span { color: var(--muted); max-width: 72ch; font-size: 0.92rem; }
+.drop-text .drop-formats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.drop-formats i {
+  font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; color: var(--c1);
+  padding: 3px 8px; border-radius: 999px; background: var(--c1-soft);
+  transition: transform 220ms var(--spring);
+}
+.drop:hover .drop-formats i { transform: translateY(-2px); }
+.drop:hover .drop-formats i:nth-child(2) { transition-delay: 30ms; }
+.drop:hover .drop-formats i:nth-child(3) { transition-delay: 60ms; }
+.drop:hover .drop-formats i:nth-child(4) { transition-delay: 90ms; }
+.drop:hover .drop-formats i:nth-child(5) { transition-delay: 120ms; }
 .drop-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c1-soft); overflow: hidden; }
 .drop-progress i { position: absolute; inset: 0 auto 0 0; width: 40%; background: var(--grad); animation: indeterminate 1.1s ease-in-out infinite; }
 @keyframes indeterminate { from { transform: translateX(-100%); } to { transform: translateX(260%); } }

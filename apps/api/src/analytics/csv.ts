@@ -2,6 +2,7 @@ import { parse } from 'csv-parse/sync';
 import { HttpError } from '../errors.ts';
 import { convert, inferType, type Cell } from './infer.ts';
 import { profileColumn, type ColumnProfile } from './profile.ts';
+import { isSpreadsheet, readSpreadsheet } from './spreadsheet.ts';
 
 export interface ParsedDataset {
   columns: ColumnProfile[];
@@ -31,7 +32,9 @@ export function normalizeHeaders(raw: string[]): string[] {
 
 export function parseCsv(buffer: Buffer, maxRows: number): ParsedDataset {
   const text = buffer.toString('utf8');
-  if (text.includes('\u0000')) throw new HttpError(400, 'invalid_file', 'O arquivo não parece ser um CSV de texto.');
+  if (text.includes('\u0000')) {
+    throw new HttpError(400, 'invalid_file', 'O arquivo não parece ser um CSV de texto. Se for uma planilha do Excel, envie com a extensão original (.xlsx, .xls…).');
+  }
 
   let records: string[][];
   try {
@@ -46,9 +49,21 @@ export function parseCsv(buffer: Buffer, maxRows: number): ParsedDataset {
   } catch (err) {
     throw new HttpError(400, 'invalid_csv', `CSV inválido: ${(err as Error).message}`);
   }
+  return buildDataset(records, maxRows, 'O CSV');
+}
+
+/** Lê o arquivo pelo tipo: planilhas do Excel/LibreOffice ou texto separado (CSV, TSV, TXT). */
+export function parseFile(buffer: Buffer, filename: string, maxRows: number): ParsedDataset & { sheet?: string } {
+  if (!isSpreadsheet(filename)) return parseCsv(buffer, maxRows);
+  const { sheet, records } = readSpreadsheet(buffer, maxRows, MAX_COLUMNS);
+  return { ...buildDataset(records, maxRows, 'A planilha'), sheet };
+}
+
+/** Primeira linha é o cabeçalho; o resto vira dados com tipo inferido por coluna. */
+export function buildDataset(records: string[][], maxRows: number, what = 'O arquivo'): ParsedDataset {
   if (records.length > maxRows + 1) throw new HttpError(413, 'too_many_rows', `Limite de ${maxRows.toLocaleString('pt-BR')} linhas por arquivo.`);
 
-  if (records.length < 2) throw new HttpError(400, 'invalid_csv', 'O CSV precisa de um cabeçalho e pelo menos uma linha de dados.');
+  if (records.length < 2) throw new HttpError(400, 'invalid_csv', `${what} precisa de um cabeçalho e pelo menos uma linha de dados.`);
   const headers = normalizeHeaders(records[0]!);
   if (headers.length > MAX_COLUMNS) throw new HttpError(400, 'invalid_csv', `Limite de ${MAX_COLUMNS} colunas.`);
 

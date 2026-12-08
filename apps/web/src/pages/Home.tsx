@@ -13,7 +13,16 @@ interface Props {
   refresh: () => Promise<void>;
 }
 
-const SAMPLE = { url: '/exemplos/vendas-sinteticas.csv', name: 'vendas-sinteticas.csv' };
+/** Mesmos formatos aceitos pela API (apps/api/src/analytics/spreadsheet.ts). */
+const ACCEPT = [
+  '.csv', '.tsv', '.txt', '.xlsx', '.xlsm', '.xlsb', '.xls', '.xltx', '.xltm', '.xlt', '.xml', '.ods', '.fods',
+  'text/csv',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.oasis.opendocument.spreadsheet',
+].join(',');
+
+const SAMPLE ={ url: '/exemplos/vendas-sinteticas.csv', name: 'vendas-sinteticas.csv' };
 
 function greeting() {
   const h = new Date().getHours();
@@ -84,7 +93,7 @@ export function HomePage({ user, datasets, dashboards, refresh }: Props) {
         <div className="hero-text">
           <p className="hero-kicker">{greeting()}, {user.name.split(' ')[0]}</p>
           <h1 className="hero-title">{datasets.length ? 'O que vamos descobrir hoje?' : 'Vamos analisar sua primeira planilha?'}</h1>
-          <p className="hero-sub">Envie um CSV e o nexora mostra o perfil de cada coluna, responde perguntas com gráficos e guarda tudo em dashboards.</p>
+          <p className="hero-sub">Envie uma planilha do Excel ou um CSV e o nexora mostra o perfil de cada coluna, responde perguntas com gráficos e guarda tudo em dashboards.</p>
         </div>
         <div className="hero-actions">
           <button className="btn btn-light" onClick={() => input.current?.click()} disabled={busy}><Icon name="upload" size={16} /> Enviar planilha</button>
@@ -110,11 +119,14 @@ export function HomePage({ user, datasets, dashboards, refresh }: Props) {
           onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); send(e.dataTransfer.files[0]); }}
         >
-          <input ref={input} type="file" accept=".csv,.tsv,.txt,text/csv" className="visually-hidden" disabled={busy} onChange={(e) => send(e.target.files?.[0])} />
+          <input ref={input} type="file" accept={ACCEPT} className="visually-hidden" disabled={busy} onChange={(e) => send(e.target.files?.[0])} />
           <span className="drop-icon"><Icon name="upload" size={26} /></span>
           <span className="drop-text">
-            <strong>{busy ? 'Lendo o arquivo e calculando o perfil das colunas…' : drag ? 'Pode soltar!' : 'Solte um CSV aqui ou clique para escolher'}</strong>
-            <span>Separador por vírgula, ponto e vírgula ou tab. Números em 1.234,56 ou 1234.56 e datas em AAAA-MM-DD ou DD/MM/AAAA.</span>
+            <strong>{busy ? 'Lendo o arquivo e calculando o perfil das colunas…' : drag ? 'Pode soltar!' : 'Solte sua planilha aqui ou clique para escolher'}</strong>
+            <span>Excel (.xlsx, .xls, .xlsb, .xlsm), LibreOffice (.ods), CSV, TSV ou TXT. Em planilhas com várias abas, eu uso a primeira que tiver dados.</span>
+            <span className="drop-formats" aria-hidden="true">
+              {['XLSX', 'XLS', 'XLSB', 'ODS', 'CSV'].map((f) => <i key={f}>{f}</i>)}
+            </span>
           </span>
           {busy && <span className="drop-progress" aria-hidden="true"><i /></span>}
         </label>

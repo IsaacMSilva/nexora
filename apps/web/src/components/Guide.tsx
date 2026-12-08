@@ -16,7 +16,7 @@ interface Step {
 const STEPS: Record<GuidePage, Step[]> = {
   home: [
     { title: 'Oi, eu sou o Nex!', mood: 'wave', text: 'Vou te mostrar como o nexora funciona em menos de um minuto. A ideia é simples: você envia uma planilha e eu te ajudo a entender o que tem dentro dela.' },
-    { target: '[data-tour="drop"]', title: 'Comece enviando uma planilha', text: 'Arraste um arquivo CSV para cá ou clique para escolher. Eu descubro sozinho o que é número, data, sim/não ou texto, até no formato brasileiro (1.234,56).' },
+    { target: '[data-tour="drop"]', title: 'Comece enviando uma planilha', text: 'Arraste uma planilha do Excel (.xlsx, .xls…), do LibreOffice ou um CSV para cá, ou clique para escolher. Eu descubro sozinho o que é número, data, sim/não ou texto, até no formato brasileiro (1.234,56).' },
     { target: '[data-tour="sample"]', title: 'Não tem uma planilha à mão?', text: 'Use a planilha de exemplo: são 1.200 vendas fictícias, criadas só para você testar tudo sem medo.' },
     { target: '[data-tour="stats"]', title: 'Seus números', text: 'Aqui você acompanha quantos datasets, linhas e gráficos já tem na sua conta.' },
     { target: '[data-tour="datasets"]', title: 'Seus datasets', text: 'Cada planilha enviada vira um dataset. Clique em um para ver o perfil de cada coluna e fazer perguntas aos dados.' },

@@ -1,6 +1,6 @@
 # nexora
 
-Plataforma de análise de dados: envie um CSV, veja o perfil de cada coluna, monte consultas visuais sem escrever SQL e organize os resultados em dashboards.
+Plataforma de análise de dados: envie uma planilha do Excel ou um CSV, veja o perfil de cada coluna, monte consultas visuais sem escrever SQL e organize os resultados em dashboards.
 
 Projeto de portfólio de **Isaac Mangelli Silva**.
 
@@ -11,7 +11,12 @@ Projeto de portfólio de **Isaac Mangelli Silva**.
 - **Nex, o robô guia**: na primeira visita a cada tela, um tour passo a passo destaca cada parte e explica o que fazer. Depois ele fica no canto da tela; um clique repete a explicação da página atual.
 - **Planilha de exemplo**: um botão importa 1.200 vendas fictícias para testar tudo sem ter um arquivo à mão.
 - **Contas**: cadastro, login e logout com sessão por cookie httpOnly.
-- **Importação de CSV/TSV**: detecção automática de delimitador, cabeçalhos normalizados, limites de tamanho, linhas e colunas.
+- **Importação de planilhas**:
+  - Excel: `.xlsx`, `.xls` (97–2003), `.xlsb` (binário), `.xlsm` (com macros, que **não** são executadas), modelos (`.xltx`, `.xltm`, `.xlt`) e XML 2003 (`.xml`).
+  - LibreOffice/OpenOffice: `.ods` e `.fods`.
+  - Texto: `.csv`, `.tsv` e `.txt`, com detecção automática do separador.
+  - Em pastas com várias abas, usa a primeira que tiver cabeçalho e dados. Datas do Excel viram datas de verdade (sem erro de fuso), fórmulas entram com o último resultado salvo e células com erro (`#DIV/0!`) ficam vazias.
+  - Cabeçalhos normalizados e limites de tamanho, linhas e colunas.
 - **Inferência de tipos**: número (inclusive formato brasileiro `1.234,56`), data (ISO e `DD/MM/AAAA`), booleano (`sim/não`, `true/false`) e texto.
 - **Perfil de colunas**: preenchidos, vazios, distintos, mínimo, máximo, média, mediana, desvio padrão, histograma, intervalo de datas e valores mais frequentes.
 - **Explorador**: agrupar por coluna (com agrupamento de datas por dia, mês ou ano), até 4 métricas (contagem, soma, média, mínimo, máximo), até 10 filtros, ordenação e limite.
@@ -33,7 +38,7 @@ Projeto de portfólio de **Isaac Mangelli Silva**.
 
 | Camada | Tecnologias |
 | --- | --- |
-| API | Node.js 24 (TypeScript nativo), Express 5, `node:sqlite`, zod, helmet, express-rate-limit, multer, csv-parse, pino |
+| API | Node.js 24 (TypeScript nativo), Express 5, `node:sqlite`, zod, helmet, express-rate-limit, multer, csv-parse, SheetJS (leitura de Excel/ODS), pino |
 | Web | React 19, Vite, TypeScript, gráficos e robô próprios em SVG, animações em CSS |
 | Testes | Vitest e Supertest |
 | Infra | Docker (multi-stage), docker-compose, GitHub Actions |
@@ -43,7 +48,7 @@ Projeto de portfólio de **Isaac Mangelli Silva**.
 ```
 apps/
   api/   API REST + SQLite. Em produção também serve o front-end compilado.
-    src/analytics/  leitura de CSV, inferência de tipos, estatísticas e montagem de consultas
+    src/analytics/  leitura de CSV e de planilhas (Excel/ODS), inferência de tipos, estatísticas e montagem de consultas
     src/auth/       hash de senha (scrypt) e sessões
     src/routes/     auth, datasets, dashboards
   web/   SPA em React
@@ -100,7 +105,7 @@ Todas as rotas ficam em `/api`. Rotas de dados exigem sessão.
 | POST | `/auth/logout` | sair |
 | GET | `/auth/me` | usuário atual |
 | GET | `/datasets` | listar datasets |
-| POST | `/datasets` | enviar CSV (`multipart/form-data`, campo `file`) |
+| POST | `/datasets` | enviar planilha ou CSV (`multipart/form-data`, campo `file`) |
 | GET | `/datasets/:id` | dataset com perfil das colunas |
 | PATCH | `/datasets/:id` | renomear |
 | DELETE | `/datasets/:id` | excluir |
@@ -118,17 +123,20 @@ Todas as rotas ficam em `/api`. Rotas de dados exigem sessão.
 - Sessões opacas: o banco guarda só o hash SHA-256 do token; cookie httpOnly, SameSite=Lax e Secure em produção.
 - Proteção CSRF por verificação de `Origin`; rate limit nas rotas de autenticação.
 - Cada usuário só acessa os próprios dados (recursos de outros retornam 404).
+- Planilhas são lidas sem executar macros nem recalcular fórmulas, com limite de tamanho, linhas e colunas.
 - Consultas validadas com zod e parametrizadas; CSV exportado neutraliza fórmulas (`=`, `+`, `-`, `@`).
 - Cabeçalhos de segurança com helmet (CSP restritiva); logs sem cookies nem senhas.
 
 ## Testes
 
-38 testes cobrindo inferência, estatísticas, leitura de CSV, segurança das consultas, autenticação, CSRF, isolamento entre usuários, datasets, consultas, exportação e dashboards. A CI roda auditoria de dependências, tipos, testes, build e um teste de fumaça da imagem Docker.
+56 testes cobrindo inferência, estatísticas, leitura de CSV, leitura de planilhas em 7 formatos (com datas, abas vazias, erros de fórmula e limites), segurança das consultas, autenticação, CSRF, isolamento entre usuários, datasets, consultas, exportação e dashboards. A CI roda auditoria de dependências, tipos, testes, build e um teste de fumaça da imagem Docker.
 
 ## Limitações
 
 - SQLite atende bem um único servidor; para vários servidores seria preciso migrar para Postgres.
-- Importação apenas de CSV/TSV (sem Excel).
+- De uma planilha com várias abas, só uma é importada por vez (a primeira com dados).
+- Planilhas protegidas por senha precisam ter a senha removida antes do envio.
+- O formato do Apple Numbers (`.numbers`) não é aceito; exporte para `.xlsx` antes.
 - Datasets de até 100 mil linhas por padrão (configurável).
 
 ## Licença
