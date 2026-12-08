@@ -4,7 +4,7 @@ import type { ChartKind, Dashboard, Widget } from '../types';
 import { linkProps, navigate } from '../router';
 import { relative } from '../format';
 import { ResultChart } from '../components/Charts';
-import { Dialog, ErrorNote, Icon, Spinner, useToast } from '../components/ui';
+import { Dialog, ErrorNote, Icon, PageSkeleton, useToast } from '../components/ui';
 
 const KINDS: { kind: ChartKind; label: string }[] = [
   { kind: 'bar', label: 'Barras' },
@@ -28,7 +28,7 @@ export function DashboardPage({ id, refresh }: { id: string; refresh: () => Prom
   }, [load]);
 
   if (error) return <div className="page"><ErrorNote error={error} /></div>;
-  if (!board) return <div className="page page-loading"><Spinner /></div>;
+  if (!board) return <PageSkeleton />;
 
   const act = async (fn: () => Promise<unknown>, done?: string) => {
     try {
@@ -48,9 +48,9 @@ export function DashboardPage({ id, refresh }: { id: string; refresh: () => Prom
   };
 
   return (
-    <div className="page">
+    <div className="page" data-page-ready>
       <header className="page-head">
-        <div>
+        <div data-tour="board-title">
           <h1 className="page-title">
             <input className="title-input" defaultValue={board.name} aria-label="Nome do dashboard" maxLength={120}
               onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== board.name && act(() => api.updateDashboard(board.id, { name: e.target.value.trim() }))}
@@ -65,15 +65,15 @@ export function DashboardPage({ id, refresh }: { id: string; refresh: () => Prom
       </header>
 
       {board.widgets.length === 0 ? (
-        <div className="empty-board">
+        <div className="empty-board" data-tour="board-empty">
           <p>Este dashboard ainda não tem gráficos.</p>
           <p className="muted">Abra um dataset, monte uma consulta em <b>Explorar</b> e use <b>Salvar no dashboard</b>.</p>
           <a className="btn" {...linkProps('/')}>Ver datasets</a>
         </div>
       ) : (
-        <div className="board">
+        <div className="board" data-tour="widgets">
           {board.widgets.map((w, i) => (
-            <WidgetCard key={w.id} widget={w} first={i === 0} last={i === board.widgets.length - 1}
+            <WidgetCard key={w.id} widget={w} index={i} first={i === 0} last={i === board.widgets.length - 1}
               onMove={(dir) => move(i, dir)}
               onKind={(chart) => act(() => api.updateWidget(board.id, w.id, { chart }))}
               onRename={(title) => act(() => api.updateWidget(board.id, w.id, { title }))}
@@ -95,13 +95,13 @@ export function DashboardPage({ id, refresh }: { id: string; refresh: () => Prom
   );
 }
 
-function WidgetCard({ widget: w, first, last, onMove, onKind, onRename, onDelete }: {
-  widget: Widget; first: boolean; last: boolean;
+function WidgetCard({ widget: w, index, first, last, onMove, onKind, onRename, onDelete }: {
+  widget: Widget; index: number; first: boolean; last: boolean;
   onMove: (dir: -1 | 1) => void; onKind: (k: ChartKind) => void; onRename: (t: string) => void; onDelete: () => void;
 }) {
   const wide = w.chart === 'bar' || w.chart === 'line' || w.chart === 'table';
   return (
-    <article className={`widget ${wide ? 'widget-wide' : ''}`}>
+    <article className={`widget ${wide ? 'widget-wide' : ''}`} style={{ animationDelay: `${Math.min(index, 10) * 70}ms` }}>
       <header>
         <div className="widget-title">
           <input defaultValue={w.title} aria-label="Título do gráfico" maxLength={120}
@@ -109,7 +109,7 @@ function WidgetCard({ widget: w, first, last, onMove, onKind, onRename, onDelete
             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
           {w.datasetName && <a className="widget-source" {...linkProps(`/datasets/${w.datasetId}`)}>{w.datasetName}</a>}
         </div>
-        <div className="widget-tools">
+        <div className="widget-tools" {...(first ? { 'data-tour': 'widget-tools' } : {})}>
           <select aria-label="Tipo de gráfico" value={w.chart} onChange={(e) => onKind(e.target.value as ChartKind)}>
             {KINDS.map((k) => <option key={k.kind} value={k.kind}>{k.label}</option>)}
           </select>
@@ -119,7 +119,7 @@ function WidgetCard({ widget: w, first, last, onMove, onKind, onRename, onDelete
         </div>
       </header>
       <div className="widget-body">
-        {w.error ? <ErrorNote error={w.error} /> : w.result ? <ResultChart kind={w.chart} result={w.result} /> : null}
+        {w.error ? <ErrorNote error={w.error} /> : w.result ? <ResultChart key={w.chart} kind={w.chart} result={w.result} /> : null}
       </div>
     </article>
   );

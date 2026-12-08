@@ -1,7 +1,8 @@
 // Gera samples/vendas-sinteticas.csv: dados SINTÉTICOS, criados só para testar o nexora.
 // Nada aqui representa uma empresa ou venda real. A semente fixa faz o arquivo sair sempre igual.
 // Uso: node samples/generate.mjs
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 let seed = 42;
@@ -38,6 +39,11 @@ for (let i = 0; i < 1200; i++) {
   rows.push([date, region(), missing ? '' : pick(channels), name, category, qty, price.toFixed(2), revenue, rand() < 0.3 ? 'sim' : 'não']);
 }
 
-const out = fileURLToPath(new URL('./vendas-sinteticas.csv', import.meta.url));
-writeFileSync(out, rows.map((r) => r.join(',')).join('\n') + '\n');
-console.log(`gerado ${out} (${rows.length - 1} linhas)`);
+// Uma cópia vai para o front-end, que oferece o botão "Usar planilha de exemplo".
+const csv = rows.map((r) => r.join(',')).join('\n') + '\n';
+for (const path of ['./vendas-sinteticas.csv', '../apps/web/public/exemplos/vendas-sinteticas.csv']) {
+  const out = fileURLToPath(new URL(path, import.meta.url));
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, csv);
+  console.log(`gerado ${out} (${rows.length - 1} linhas)`);
+}

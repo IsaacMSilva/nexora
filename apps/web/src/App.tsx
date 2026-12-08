@@ -4,7 +4,8 @@ import type { DashboardSummary, DatasetSummary, User } from './types';
 import { linkProps, navigate, useRoute } from './router';
 import { Shell } from './components/Shell';
 import { Spinner, useToast } from './components/ui';
-import { AuthPage } from './pages/Auth';
+import { Guide } from './components/Guide';
+import { AuthPage, Logo } from './pages/Auth';
 import { HomePage } from './pages/Home';
 import { DatasetPage } from './pages/DatasetPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -54,7 +55,7 @@ export function App() {
         </div>
       </div>
     );
-  if (user === undefined) return <div className="boot"><Spinner /></div>;
+  if (user === undefined) return <div className="boot"><Logo /><Spinner /></div>;
   if (user === null) return <AuthPage onAuth={setUser} />;
 
   const logout = async () => {
@@ -65,17 +66,22 @@ export function App() {
     navigate('/');
   };
 
+  // A chave muda a cada rota: a página nova entra com animação.
+  const routeKey = 'id' in route ? `${route.name}-${route.id}` : route.name;
   return (
     <Shell user={user} route={route} datasets={datasets} dashboards={dashboards} onLogout={logout}>
-      {route.name === 'home' && <HomePage user={user} datasets={datasets} dashboards={dashboards} refresh={refresh} />}
-      {route.name === 'dataset' && <DatasetPage id={route.id} dashboards={dashboards} refresh={refresh} />}
-      {route.name === 'dashboard' && <DashboardPage id={route.id} refresh={refresh} />}
-      {route.name === 'notFound' && (
-        <div className="page">
-          <h1 className="page-title">Página não encontrada</h1>
-          <p><a {...linkProps('/')}>Voltar para a visão geral</a></p>
-        </div>
-      )}
+      <div className="route" key={routeKey}>
+        {route.name === 'home' && <HomePage user={user} datasets={datasets} dashboards={dashboards} refresh={refresh} />}
+        {route.name === 'dataset' && <DatasetPage id={route.id} dashboards={dashboards} refresh={refresh} />}
+        {route.name === 'dashboard' && <DashboardPage id={route.id} refresh={refresh} />}
+        {route.name === 'notFound' && (
+          <div className="page">
+            <h1 className="page-title">Página não encontrada</h1>
+            <p><a {...linkProps('/')}>Voltar para a visão geral</a></p>
+          </div>
+        )}
+      </div>
+      <Guide userId={user.id} page={route.name === 'notFound' ? null : route.name} />
     </Shell>
   );
 }

@@ -5,7 +5,7 @@ import { cell, date, num, plural, TYPE_LABEL } from '../format';
 import { navigate } from '../router';
 import { Histogram, ResultChart, TopValues } from '../components/Charts';
 import { QueryBuilder, defaultQuery, readyQuery } from '../components/QueryBuilder';
-import { Dialog, ErrorNote, Icon, Spinner, useToast } from '../components/ui';
+import { Dialog, ErrorNote, Icon, PageSkeleton, Spinner, useToast } from '../components/ui';
 
 interface Props {
   id: string;
@@ -24,7 +24,7 @@ export function DatasetPage({ id, dashboards, refresh }: Props) {
   }, [id]);
 
   if (error) return <div className="page"><ErrorNote error={error} /></div>;
-  if (!dataset) return <div className="page page-loading"><Spinner /></div>;
+  if (!dataset) return <PageSkeleton />;
   return <DatasetView key={dataset.id} dataset={dataset} setDataset={setDataset} dashboards={dashboards} refresh={refresh} />;
 }
 
@@ -59,7 +59,7 @@ function DatasetView({ dataset, setDataset, dashboards, refresh }: { dataset: Da
   ];
 
   return (
-    <div className="page">
+    <div className="page" data-page-ready>
       <header className="page-head">
         <div>
           <h1 className="page-title">
@@ -79,8 +79,8 @@ function DatasetView({ dataset, setDataset, dashboards, refresh }: { dataset: Da
             {(Object.keys(types) as (keyof typeof types)[]).filter((k) => types[k]).map((k) => `${types[k]} de ${TYPE_LABEL[k]}`).join(', ')}
           </p>
         </div>
-        <div className="columns">
-          {dataset.columns.map((c) => <ColumnTile key={c.name} column={c} total={dataset.rowCount} />)}
+        <div className="columns" data-tour="columns">
+          {dataset.columns.map((c, i) => <ColumnTile key={c.name} column={c} total={dataset.rowCount} index={i} />)}
         </div>
       </section>
 
@@ -101,10 +101,10 @@ function DatasetView({ dataset, setDataset, dashboards, refresh }: { dataset: Da
   );
 }
 
-function ColumnTile({ column: c, total }: { column: ColumnProfile; total: number }) {
+function ColumnTile({ column: c, total, index }: { column: ColumnProfile; total: number; index: number }) {
   const fill = total ? Math.round((c.filled / total) * 100) : 0;
   return (
-    <article className={`col col-${c.type}`}>
+    <article className={`col col-${c.type}`} style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}>
       <header>
         <h3 title={c.name}>{c.name}</h3>
         <span className="type-tag">{TYPE_LABEL[c.type]}</span>
@@ -202,21 +202,21 @@ function Explorer({ dataset, dashboards, refresh }: { dataset: Dataset; dashboar
         <p className="muted">Escolha o que medir e como agrupar. O resultado atualiza sozinho.</p>
       </div>
       <div className="explorer-grid">
-        <QueryBuilder columns={dataset.columns} query={query} onChange={changeQuery} />
+        <div data-tour="builder"><QueryBuilder columns={dataset.columns} query={query} onChange={changeQuery} /></div>
         <div className="explorer-out">
           <div className="explorer-bar">
-            <div className="seg" role="radiogroup" aria-label="Tipo de gráfico">
+            <div className="seg" role="radiogroup" aria-label="Tipo de gráfico" data-tour="chart-types">
               {CHARTS.map((c) => (
                 <button key={c.kind} role="radio" aria-checked={chart === c.kind} className={chart === c.kind ? 'on' : ''} onClick={() => setChart(c.kind)}>{c.label}</button>
               ))}
             </div>
-            <div className="explorer-actions">
+            <div className="explorer-actions" data-tour="save">
               <button className="btn btn-quiet" onClick={download} disabled={!result}><Icon name="down" size={16} /> CSV</button>
               <button className="btn btn-primary" onClick={() => setSaving(true)} disabled={!result || !!error}><Icon name="plus" size={16} /> Salvar no dashboard</button>
             </div>
           </div>
           <div className={`explorer-chart ${loading ? 'is-loading' : ''}`} aria-busy={loading}>
-            {error ? <ErrorNote error={error} /> : result ? <ResultChart kind={chart} result={result} /> : <Spinner />}
+            {error ? <ErrorNote error={error} /> : result ? <ResultChart key={chart} kind={chart} result={result} /> : <Spinner />}
           </div>
         </div>
       </div>
@@ -288,7 +288,7 @@ function Preview({ dataset }: { dataset: Dataset }) {
 
   const last = Math.min(offset + PAGE, dataset.rowCount);
   return (
-    <section aria-labelledby="rows-title">
+    <section aria-labelledby="rows-title" data-tour="rows">
       <div className="section-head">
         <h2 id="rows-title" className="section-title">Linhas</h2>
         <div className="pager">

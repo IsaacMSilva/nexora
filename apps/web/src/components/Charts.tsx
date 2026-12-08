@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { Cell, ChartKind, ColumnProfile, QueryResult } from '../types';
 import { cell, num, short } from '../format';
+import { CountUp } from './ui';
 
 export const SERIES = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
 
@@ -35,10 +36,10 @@ export function BarChart({ points, metric }: { points: { label: string; value: n
   return (
     <figure className="bars" aria-label={`Gráfico de barras: ${metric}`}>
       {points.map((p, i) => (
-        <div className="bar-row" key={i}>
+        <div className="bar-row" key={i} style={{ animationDelay: `${Math.min(i, 20) * 35}ms` }}>
           <span className="bar-label" title={p.label}>{p.label}</span>
           <span className="bar-track">
-            <span className="bar-fill" style={{ width: `${(Math.abs(p.value) / max) * 100}%` }} />
+            <span className="bar-fill" style={{ width: `${(Math.abs(p.value) / max) * 100}%`, animationDelay: `${Math.min(i, 20) * 35}ms` }} />
           </span>
           <span className="bar-value">{short(p.value)}</span>
         </div>
@@ -70,10 +71,11 @@ export function LineChart({ points, metric }: { points: { label: string; value: 
             <stop offset="1" stopColor="var(--c1)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <polygon points={area} fill={`url(#${id})`} />
-        <polyline points={line} fill="none" stroke="var(--c1)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-        {points.map((p, i) => (
-          <circle key={i} cx={x(i)} cy={y(p.value)} r="4" fill="var(--surface)" stroke="var(--c1)" strokeWidth="2" vectorEffect="non-scaling-stroke">
+        <polygon className="line-area" points={area} fill={`url(#${id})`} />
+        <polyline className="line-path" pathLength={1} points={line} fill="none" stroke="var(--c1)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        {points.length <= 40 && points.map((p, i) => (
+          <circle className="line-dot" key={i} cx={x(i)} cy={y(p.value)} r="4" fill="var(--surface)" stroke="var(--c1)" strokeWidth="2" vectorEffect="non-scaling-stroke"
+            style={{ animationDelay: `${300 + (i / Math.max(1, points.length - 1)) * 700}ms` }}>
             <title>{`${p.label}: ${num(p.value)}`}</title>
           </circle>
         ))}
@@ -88,6 +90,7 @@ export function LineChart({ points, metric }: { points: { label: string; value: 
 }
 
 export function Donut({ points, metric }: { points: { label: string; value: number }[]; metric: string }) {
+  const mask = useId().replace(/:/g, '');
   const sorted = [...points].filter((p) => p.value > 0).sort((a, b) => b.value - a.value);
   const head = sorted.slice(0, 5);
   const rest = sorted.slice(5).reduce((a, p) => a + p.value, 0);
@@ -99,6 +102,12 @@ export function Donut({ points, metric }: { points: { label: string; value: numb
   return (
     <figure className="donut" aria-label={`Gráfico de rosca: ${metric}`}>
       <svg viewBox="0 0 140 140" role="img">
+        <defs>
+          <mask id={mask}>
+            <circle className="donut-reveal" cx="70" cy="70" r={R} fill="none" stroke="#fff" strokeWidth="24" pathLength={1} transform="rotate(-90 70 70)" />
+          </mask>
+        </defs>
+        <g mask={`url(#${mask})`}>
         {slices.map((s, i) => {
           const len = (s.value / total) * C;
           const el = (
@@ -110,12 +119,13 @@ export function Donut({ points, metric }: { points: { label: string; value: numb
           offset += len;
           return el;
         })}
-        <text x="70" y="67" textAnchor="middle" className="donut-total">{short(total)}</text>
+        </g>
+        <text x="70" y="67" textAnchor="middle" className="donut-total"><CountUp value={total} format={short} /></text>
         <text x="70" y="84" textAnchor="middle" className="donut-caption">total</text>
       </svg>
       <ul className="legend">
         {slices.map((s, i) => (
-          <li key={i}>
+          <li key={i} style={{ animationDelay: `${200 + i * 60}ms` }}>
             <i style={{ background: SERIES[i % SERIES.length] }} />
             <span title={s.label}>{s.label}</span>
             <b>{Math.round((s.value / total) * 100)}%</b>
@@ -133,7 +143,7 @@ export function Kpi({ result }: { result: QueryResult }) {
     <div className="kpis">
       {metrics.map((m) => (
         <div className="kpi" key={m.key}>
-          <strong>{typeof row[m.key] === 'number' ? short(row[m.key] as number) : cell(row[m.key])}</strong>
+          <strong>{typeof row[m.key] === 'number' ? <CountUp value={row[m.key] as number} format={short} /> : cell(row[m.key])}</strong>
           <span>{m.label}</span>
         </div>
       ))}
@@ -150,7 +160,7 @@ export function ResultTable({ result }: { result: QueryResult }) {
         </thead>
         <tbody>
           {result.rows.map((r, i) => (
-            <tr key={i}>
+            <tr key={i} style={{ animationDelay: `${Math.min(i, 15) * 25}ms` }}>
               {result.columns.map((c) => (
                 <td key={c.key} className={typeof r[c.key] === 'number' ? 'n' : undefined}>{c.key === "group" ? label(r[c.key] ?? null) : cell(r[c.key])}</td>
               ))}

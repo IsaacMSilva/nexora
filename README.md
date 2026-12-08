@@ -8,6 +8,8 @@ Projeto de portfólio de **Isaac Mangelli Silva**.
 
 ## Funcionalidades
 
+- **Nex, o robô guia**: na primeira visita a cada tela, um tour passo a passo destaca cada parte e explica o que fazer. Depois ele fica no canto da tela; um clique repete a explicação da página atual.
+- **Planilha de exemplo**: um botão importa 1.200 vendas fictícias para testar tudo sem ter um arquivo à mão.
 - **Contas**: cadastro, login e logout com sessão por cookie httpOnly.
 - **Importação de CSV/TSV**: detecção automática de delimitador, cabeçalhos normalizados, limites de tamanho, linhas e colunas.
 - **Inferência de tipos**: número (inclusive formato brasileiro `1.234,56`), data (ISO e `DD/MM/AAAA`), booleano (`sim/não`, `true/false`) e texto.
@@ -17,15 +19,22 @@ Projeto de portfólio de **Isaac Mangelli Silva**.
 - **Exportação**: resultado de qualquer consulta em CSV, com proteção contra injeção de fórmulas.
 - **Dashboards**: salvar consultas como widgets, renomear, trocar o tipo de gráfico, reordenar e excluir.
 
-![Explorador](docs/explorar.jpg)
-![Dashboard](docs/dashboard.jpg)
+- **Interface animada**: gráficos que crescem e se desenham, números que contam até o valor, transições entre páginas e carregamento com esqueleto. Quem ativa "reduzir movimento" no sistema recebe a versão sem animações.
+
+| Tour guiado | Explorador |
+| --- | --- |
+| ![Tour com o robô Nex](docs/tour.jpg) | ![Explorador](docs/explorar.jpg) |
+
+| Dashboard | Login |
+| --- | --- |
+| ![Dashboard](docs/dashboard.jpg) | ![Tela de login](docs/login.jpg) |
 
 ## Stack
 
 | Camada | Tecnologias |
 | --- | --- |
 | API | Node.js 24 (TypeScript nativo), Express 5, `node:sqlite`, zod, helmet, express-rate-limit, multer, csv-parse, pino |
-| Web | React 19, Vite, TypeScript, gráficos próprios em SVG/HTML |
+| Web | React 19, Vite, TypeScript, gráficos e robô próprios em SVG, animações em CSS |
 | Testes | Vitest e Supertest |
 | Infra | Docker (multi-stage), docker-compose, GitHub Actions |
 
@@ -54,7 +63,9 @@ npm run dev:api           # API em http://localhost:3333
 npm run dev:web           # site em http://localhost:5173
 ```
 
-Para testar, use `samples/vendas-sinteticas.csv` (1.200 linhas geradas por `samples/generate.mjs`). **São dados fictícios**, criados só para demonstração.
+Para testar, clique em **Usar planilha de exemplo** na tela inicial ou envie `samples/vendas-sinteticas.csv` (1.200 linhas geradas por `samples/generate.mjs`, que também grava a cópia usada pelo botão em `apps/web/public/exemplos/`). **São dados fictícios**, criados só para demonstração.
+
+> No Windows, se o PowerShell bloquear o `npm` ("a execução de scripts foi desabilitada"), use `npm.cmd` no lugar de `npm`.
 
 ### Docker
 

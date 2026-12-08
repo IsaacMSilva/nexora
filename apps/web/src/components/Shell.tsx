@@ -26,29 +26,31 @@ export function Shell({ user, route, datasets, dashboards, onLogout, children }:
         </button>
       </header>
       <nav className={`rail ${open ? 'rail-open' : ''}`} aria-label="Navegação principal" onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}>
-        <a {...linkProps('/')} className="rail-logo"><Logo /></a>
-        <a {...linkProps('/')} className={`rail-home ${active('home') ? 'on' : ''}`} aria-current={active('home') ? 'page' : undefined}>Visão geral</a>
+        <a {...linkProps('/')} className="rail-logo"><Logo light /></a>
+        <a {...linkProps('/')} className={`rail-link ${active('home') ? 'on' : ''}`} aria-current={active('home') ? 'page' : undefined}>
+          <Icon name="home" size={17} /><span>Visão geral</span>
+        </a>
 
-        <h2>Datasets</h2>
+        <h2>Datasets <b>{datasets.length}</b></h2>
         {datasets.length === 0 && <p className="rail-empty">Nenhum ainda.</p>}
         <ul>
           {datasets.map((d) => (
             <li key={d.id}>
-              <a {...linkProps(`/datasets/${d.id}`)} className={active('dataset', d.id) ? 'on' : ''} aria-current={active('dataset', d.id) ? 'page' : undefined}>
-                <Icon name="table" size={15} />
+              <a {...linkProps(`/datasets/${d.id}`)} className={`rail-link ${active('dataset', d.id) ? 'on' : ''}`} aria-current={active('dataset', d.id) ? 'page' : undefined}>
+                <Icon name="table" size={16} />
                 <span>{d.name}</span>
               </a>
             </li>
           ))}
         </ul>
 
-        <h2>Dashboards</h2>
+        <h2>Dashboards <b>{dashboards.length}</b></h2>
         {dashboards.length === 0 && <p className="rail-empty">Nenhum ainda.</p>}
         <ul>
           {dashboards.map((d) => (
             <li key={d.id}>
-              <a {...linkProps(`/dashboards/${d.id}`)} className={active('dashboard', d.id) ? 'on' : ''} aria-current={active('dashboard', d.id) ? 'page' : undefined}>
-                <Icon name="board" size={15} />
+              <a {...linkProps(`/dashboards/${d.id}`)} className={`rail-link ${active('dashboard', d.id) ? 'on' : ''}`} aria-current={active('dashboard', d.id) ? 'page' : undefined}>
+                <Icon name="board" size={16} />
                 <span>{d.name}</span>
               </a>
             </li>

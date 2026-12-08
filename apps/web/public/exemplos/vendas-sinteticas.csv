@@ -1,0 +1,1201 @@
+data,regiao,canal,produto,categoria,quantidade,preco_unitario,receita,cliente_novo
+2025-04-03,Sudeste,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-02-13,Sul,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-08-06,Norte,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-07,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-20,Centro-Oeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-05-19,Nordeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-02-05,Nordeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-05-23,Sudeste,,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-11-19,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-02-17,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-22,Sudeste,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-06-29,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-11-03,Sul,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-06-05,Sudeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-10-19,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-03-14,Sudeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-05-14,Nordeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-26,Sudeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-07-28,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-24,Sul,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-05-04,Sudeste,Marketplace,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-08-24,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-11-05,Sul,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-08-15,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-01-09,Sul,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-05-29,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-07-24,Sul,Marketplace,Granola 500g,Mercearia,6,27.00,162.00,não
+2025-04-13,Nordeste,Loja física,Prensa francesa,Utensílios,5,129.00,645.00,não
+2025-04-12,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-24,Sul,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-07-10,Nordeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-11-18,Nordeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-01-20,Norte,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-02-13,Sudeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-12-20,Nordeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-09,Nordeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-10-06,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-03-29,Nordeste,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-03-26,Sudeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,sim
+2025-02-08,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-18,Sudeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-04-23,Sul,Loja online,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-06-09,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-04-05,Centro-Oeste,Loja online,Prensa francesa,Utensílios,3,129.00,387.00,sim
+2025-09-27,Nordeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-19,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-05-21,Norte,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-08-25,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-01-29,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-02-16,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-01-14,Sul,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-07-18,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-06-23,Nordeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-10-29,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-23,Nordeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-07-22,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-11-06,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-09-27,Nordeste,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-01-18,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-04-15,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-11-16,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-11-18,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-06-03,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-07,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-25,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-03,Sudeste,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-01-25,Nordeste,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-02-16,Sul,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-08-02,Sudeste,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-11-18,Nordeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-10-01,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-11-10,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-13,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-03-23,Nordeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-05-29,Sul,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-11-30,Nordeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-12-03,Centro-Oeste,Loja online,Chá verde 100g,Bebidas,5,21.50,107.50,sim
+2025-09-22,Norte,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-09-28,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-11-21,Sudeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-11-02,Sudeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-06-25,Sul,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-11-01,Nordeste,Marketplace,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-05-13,Norte,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-08-15,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-06-17,Sul,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-05-24,Sul,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-06-04,Sul,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-09-26,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-05-01,Sudeste,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-08-07,Nordeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-05-01,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-05-17,Norte,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-08-13,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-14,Sudeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-08-31,Nordeste,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-04-14,Sudeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-01-28,Norte,Marketplace,Granola 500g,Mercearia,6,27.00,162.00,sim
+2025-10-17,Sudeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-08-09,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-03-20,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-08-08,Nordeste,,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-10-08,Nordeste,Loja online,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-02-22,Sudeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-09-12,Nordeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-05-28,Norte,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-01-13,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-04-16,Nordeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-08-07,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-09-10,Nordeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-04-20,Sul,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-01-30,Sul,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-18,Sudeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-12-09,Nordeste,Loja online,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-10-17,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-01-13,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-03-18,Sul,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-07-02,Norte,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-07-24,Sul,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-05-30,Norte,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-02-14,Sul,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-06-25,Norte,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-02-12,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-28,Sudeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-07-08,Nordeste,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-12-06,Sul,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-09-15,Nordeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-14,Sul,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-07-23,Sul,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-26,Sudeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-03-21,Nordeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-01-24,Norte,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-05-28,Norte,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,sim
+2025-08-07,Sudeste,Loja online,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-03-17,Sudeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-05-10,Sudeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-11-04,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-12-29,Sudeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-07-15,Nordeste,Marketplace,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-10-11,Sul,Loja física,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-07-04,Sudeste,Loja física,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-08-19,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-26,Sul,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-10-29,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-02-12,Nordeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-06-30,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-12-24,Norte,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-01-06,Sul,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-07-13,Sul,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-02-18,Norte,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-08-03,Sul,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-12-31,Norte,Marketplace,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-07-14,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-06-18,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-09-29,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-15,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-08-26,Sul,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-12-03,Nordeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-03-25,Centro-Oeste,,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-07-17,Nordeste,Loja física,Prensa francesa,Utensílios,5,129.00,645.00,não
+2025-10-06,Sul,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-12-05,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-02-22,Sudeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-04-09,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-10-21,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-11-18,Sul,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-01-22,Norte,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-09-21,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-05-29,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-01-06,Sudeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-03-23,Sul,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-03-04,Sul,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-22,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-06-27,Sul,Loja física,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-10-06,Nordeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-09-09,Norte,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-04-06,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-08-24,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-05-03,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-29,Sudeste,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-10-16,Sudeste,Marketplace,Chá verde 100g,Bebidas,5,21.50,107.50,sim
+2025-11-30,Norte,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-08-21,Sudeste,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-11-21,Sudeste,Loja online,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-04-03,Sudeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-11-26,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-12-16,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-05-10,Centro-Oeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-07-15,Sul,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-01-18,Sul,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-02-20,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-09-21,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-12,Sudeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-06-10,Sul,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-06-02,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-09-24,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-23,Sudeste,Loja online,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-08-27,Sul,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-01-03,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-02,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-05-03,Sudeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-09-25,Nordeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-06-11,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-12-01,Sul,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-23,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-08-24,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-12-19,Sudeste,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-12-24,Sudeste,Loja online,Granola 500g,Mercearia,6,27.00,162.00,não
+2025-09-02,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-11-16,Sudeste,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-07-15,Nordeste,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-05-12,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-06-08,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-06,Sudeste,Loja online,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-03-28,Sul,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-09-08,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-08-27,Sudeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-12-20,Sul,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-02-20,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-01-07,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-04-29,Sudeste,,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-01-08,Sul,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-06-26,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-01-03,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-12-21,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-10-25,Nordeste,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,sim
+2025-11-07,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-07-08,Sudeste,Loja online,Prensa francesa,Utensílios,3,129.00,387.00,sim
+2025-01-12,Norte,Marketplace,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-03-14,Centro-Oeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-01,Norte,Marketplace,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-03-18,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-25,Sul,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-06-27,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-11-22,Norte,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,sim
+2025-04-03,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-05-19,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-05-30,Nordeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-03-07,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-07-06,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-06-26,Sudeste,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-06-23,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-03-02,Nordeste,Loja online,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-09-25,Sul,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-07-23,Sul,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-03-07,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-05-03,Sul,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-04-04,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-06,Nordeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-08-28,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-20,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-11-08,Sudeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-02-01,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-07-12,Sudeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-03-14,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-09-02,Sudeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-08-11,Centro-Oeste,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-01-10,Nordeste,Marketplace,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-11-12,Sul,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-01,Nordeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-06-28,Norte,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-09-04,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-02-14,Nordeste,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-03-24,Centro-Oeste,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-04-07,Sudeste,Loja física,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-01-26,Sul,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-01-26,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-11-20,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-02-14,Sul,,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-11-21,Sul,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-09-07,Sudeste,Loja online,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-01-10,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-06-09,Centro-Oeste,Marketplace,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-08-27,Sudeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-12-07,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,sim
+2025-02-26,Norte,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-19,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-01-15,Sudeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-04-17,Sul,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-09-10,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-03-04,Nordeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-02,Sul,Loja física,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-10-24,Sudeste,Loja online,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-11-02,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-17,Norte,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-07-07,Sul,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-02-17,Nordeste,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-05-27,Nordeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-12-22,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-04-22,Centro-Oeste,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-04-04,Sudeste,Loja física,Granola 500g,Mercearia,6,27.00,162.00,não
+2025-01-02,Sudeste,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-12-06,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-05-22,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-09-25,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-06-28,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-24,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-06-02,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-05-16,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-11-19,Sul,Marketplace,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-06-20,Sul,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,sim
+2025-11-21,Nordeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-20,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-07-15,Sul,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-08-11,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-01-21,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-09-11,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-06,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-16,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-06-02,Norte,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-01-21,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-08-20,Norte,Loja online,Prensa francesa,Utensílios,3,129.00,387.00,sim
+2025-02-17,Nordeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-16,Norte,Loja física,Granola 500g,Mercearia,6,27.00,162.00,sim
+2025-08-18,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-10-08,Centro-Oeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-15,Centro-Oeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-09-05,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-12-08,Centro-Oeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-11,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-01-05,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-02-09,Sul,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-03-18,Nordeste,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-09-15,Sul,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-08-17,Norte,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-10-31,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-11-28,Sudeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-04-18,Sudeste,Loja online,Granola 500g,Mercearia,6,27.00,162.00,sim
+2025-08-09,Norte,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-03-13,Norte,Loja online,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-03-02,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-06-22,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-01-30,Sudeste,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-09-30,Sul,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-08-18,Centro-Oeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-09-01,Sudeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-08-21,Sudeste,Marketplace,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-02-09,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-04-22,Norte,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-07-07,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-11-09,Sudeste,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-04-09,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-05-22,Centro-Oeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-02-22,Sudeste,Loja física,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-01-06,Nordeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-01-12,Sudeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-03-15,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-11-08,Nordeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-03-15,Sudeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-08-10,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-09-14,Norte,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-09-30,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-06-06,Nordeste,Marketplace,Prensa francesa,Utensílios,5,129.00,645.00,não
+2025-07-29,Sudeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-03-17,Nordeste,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-03-14,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-07-08,Sul,Loja online,Granola 500g,Mercearia,6,27.00,162.00,sim
+2025-09-21,Norte,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-03-31,Sudeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-04-20,Sudeste,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-10-19,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-06-19,Centro-Oeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-10-06,Nordeste,Loja online,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-07-28,Sul,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-12-13,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-11-04,Norte,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-01-18,Sul,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-08-15,Sul,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-30,Norte,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,sim
+2025-05-02,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-01-17,Sul,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-07-20,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-09,Sul,,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-08-07,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-12-04,Sudeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,sim
+2025-12-23,Sudeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-10-26,Sul,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-05-02,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-07-30,Sul,Marketplace,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-02-22,Norte,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-08-25,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-07-09,Sudeste,Loja física,Mel orgânico 300g,Mercearia,4,44.90,179.60,sim
+2025-05-22,Nordeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-01-04,Sul,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,sim
+2025-06-27,Sul,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-08-25,Nordeste,Marketplace,Prensa francesa,Utensílios,5,129.00,645.00,sim
+2025-08-15,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-06-22,Sul,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-06-29,Sul,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-15,Sudeste,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-01-12,Sul,Loja online,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-05-16,Norte,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-02-18,Sudeste,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-11-19,Norte,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-11-01,Norte,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-04-22,Sudeste,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-11-13,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-10-20,Nordeste,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-02-17,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-02-10,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-01,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-07,Centro-Oeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-03-27,Sudeste,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-04-08,Nordeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-03-12,Norte,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-03-05,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-06-25,Nordeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-10-12,Nordeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-05-02,Sudeste,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-02-01,Norte,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-06,Sul,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-05-10,Sudeste,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-10-05,Sudeste,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-06-18,Sudeste,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,sim
+2025-01-12,Nordeste,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,sim
+2025-11-16,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-02-09,Sudeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-09-16,Nordeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-11-10,Centro-Oeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-12,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-03-15,Sul,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,sim
+2025-06-23,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-01-24,Sul,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-01-26,Centro-Oeste,,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-08-05,Sul,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-03-21,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-03-10,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-11-09,Sudeste,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,sim
+2025-01-08,Sudeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-09-28,Sudeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-08-02,Sudeste,Marketplace,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-07-14,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-03-09,Sul,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-08-21,Sul,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-11-14,Sul,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-03-30,Sudeste,Loja física,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-03-12,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-06-19,Nordeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-01-07,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-11,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-01-27,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-05,Nordeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-05-21,Nordeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-02-07,Sul,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-09-04,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-19,Nordeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-10-01,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-03-18,Sudeste,Loja física,Granola 500g,Mercearia,6,27.00,162.00,não
+2025-07-31,Centro-Oeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-01-21,Sudeste,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-06-01,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-01-18,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-12-27,Nordeste,,Caneca de cerâmica,Utensílios,6,59.00,354.00,sim
+2025-08-21,Centro-Oeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-06-24,Norte,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-10-10,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-23,Sul,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-05-24,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-02-19,Sudeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-09-21,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-12,Norte,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-02-03,Nordeste,Loja física,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-09-14,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-09-22,Sul,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-04-03,Sudeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-09-30,Centro-Oeste,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-04-23,Nordeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-02-01,Sul,Marketplace,Caneca de cerâmica,Utensílios,6,59.00,354.00,sim
+2025-01-01,Nordeste,Loja física,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-12-10,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-10-11,Nordeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-04-18,Sul,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-03-25,Norte,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-10-21,Norte,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-25,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-01-28,Nordeste,Loja online,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-11-03,Nordeste,Loja física,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-04-03,Sul,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,sim
+2025-12-22,Sul,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-15,Sudeste,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-09-08,Sul,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-10-18,Sudeste,Loja online,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-11-27,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-01-03,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-11-29,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-06-13,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-04,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-09-12,Sul,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-12,Sudeste,,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-02-15,Sul,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-11-09,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-02-10,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-22,Centro-Oeste,,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-24,Sudeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-01-11,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-20,Nordeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-05-25,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-06-14,Norte,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-06-30,Nordeste,Loja online,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-12-18,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-07-02,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-03-20,Norte,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-06-16,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-14,Sul,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,sim
+2025-09-24,Centro-Oeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-06-18,Centro-Oeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-05-28,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-12-28,Sudeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-07-03,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-10-15,Nordeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-05-25,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-11-10,Nordeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-05-15,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-03-15,Nordeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-20,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-10-18,Sudeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-08-05,Sudeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-03-20,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-10-16,Sul,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-11-22,Sudeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-01-04,Sudeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-04-06,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-09-24,Sudeste,Loja online,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-12-23,Sul,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-12-01,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-13,Sul,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-02-24,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-09-02,Sudeste,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-12-31,Norte,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-03-31,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-07-18,Sudeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-10-04,Sul,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-06-23,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-04-09,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-11-28,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-06,Nordeste,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-01-04,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-12-02,Nordeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-06-04,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-09-03,Norte,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-01-29,Sul,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-03-18,Sudeste,Marketplace,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-04-25,Sudeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-03-12,Sudeste,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-10-11,Sudeste,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-09-14,Nordeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-07-01,Centro-Oeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-01-17,Nordeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-05-09,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-02-01,Sul,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-11-25,Nordeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-01-29,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-11-16,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-06-08,Sudeste,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-07-02,Sul,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-04-21,Nordeste,Loja online,Mel orgânico 300g,Mercearia,4,44.90,179.60,sim
+2025-10-29,Sul,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-05-15,Sul,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-07-10,Sul,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-02-01,Nordeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-08-05,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-30,Sudeste,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-05-02,Norte,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-01-31,Sudeste,Marketplace,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-01-23,Norte,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-05,Nordeste,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-12-09,Sudeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-09-17,Sudeste,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-11-06,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-03-13,Sul,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-03-08,Sul,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-03-04,Nordeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-08,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-06-15,Sudeste,Loja física,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-12-22,Norte,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-05-14,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-01,Nordeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-07-13,Nordeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-03-20,Norte,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-24,Sul,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-07-02,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-24,Sudeste,Loja online,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-03-24,Nordeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-04-04,Nordeste,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-09-22,Sul,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-03-08,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-10-26,Norte,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-05-06,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-02-15,Centro-Oeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-08-02,Centro-Oeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-05-10,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-02-11,Sul,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-06-22,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-11-24,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-31,Norte,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-03,Sudeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,sim
+2025-01-25,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-06-03,Sudeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-12-02,Sul,Loja física,Granola 500g,Mercearia,6,27.00,162.00,não
+2025-09-15,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-15,Nordeste,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-02-19,Sudeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-10-31,Sudeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-05-02,Sul,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-05-02,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-29,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-10-13,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-03-01,Centro-Oeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-03-17,Sudeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-01-18,Sudeste,Loja física,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-03-29,Nordeste,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-12-02,Nordeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-02-07,Sul,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-08-26,Sul,Marketplace,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-01-30,Sul,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-02-22,Norte,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-09-26,Sul,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-10-05,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-08-27,Sudeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-10-17,Nordeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-04-27,Sul,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-13,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-29,Nordeste,,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-10-01,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-05-06,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-09-19,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-25,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-01-28,Nordeste,Marketplace,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-07-04,Norte,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-28,Sudeste,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-12-25,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-10-18,Centro-Oeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-07-29,Sul,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-10-24,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-09,Sul,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-03-29,Nordeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-01-15,Sudeste,Loja física,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-03-23,Centro-Oeste,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,sim
+2025-11-28,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-03,Sudeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-07-12,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-03-25,Nordeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-04-17,Nordeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-05-27,Nordeste,Marketplace,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-09-18,Sudeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-11-07,Centro-Oeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-10-24,Nordeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-05-31,Sudeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-05-29,Nordeste,Loja online,Prensa francesa,Utensílios,5,129.00,645.00,sim
+2025-04-17,Centro-Oeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-10-06,Nordeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,sim
+2025-03-01,Sul,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-06-28,Centro-Oeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-09-16,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,5,129.00,645.00,sim
+2025-09-05,Norte,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-08-05,Sul,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-10,Sul,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-01-28,Centro-Oeste,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-06-05,Centro-Oeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-25,Sul,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-10-31,Sul,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-06-17,Nordeste,Loja online,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-01-29,Norte,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-05-16,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-09-02,Sul,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-05-07,Centro-Oeste,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-01-17,Sudeste,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-09-28,Sul,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-02-08,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-11-15,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-04-29,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-11-18,Sul,Marketplace,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-08-08,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-01-17,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-15,Centro-Oeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-03-12,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-04-01,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-05-13,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-06-04,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-03-01,Norte,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-06-09,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-05-14,Norte,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-09,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-09-25,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-10-15,Sudeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-01-31,Centro-Oeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-06,Centro-Oeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-05,Sul,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-03-08,Nordeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-05-14,Nordeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-02-14,Sudeste,,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-12-29,Sudeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-10-03,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-11-01,Centro-Oeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-08-14,Norte,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-10-23,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-14,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-05-03,Centro-Oeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-12-03,Sudeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,sim
+2025-03-17,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-27,Centro-Oeste,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-03-11,Norte,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-09-28,Sul,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-09-14,Sul,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-08-14,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-10-31,Sul,,Mel orgânico 300g,Mercearia,4,44.90,179.60,sim
+2025-11-15,Sul,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,sim
+2025-02-16,Nordeste,Loja online,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-02-22,Sudeste,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-05-02,Norte,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-01-18,Sul,Marketplace,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-04-22,Sudeste,,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-01-09,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-10-31,Norte,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-07-27,Sudeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-10-28,Sul,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-09-29,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-08,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-02-27,Nordeste,,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-12-26,Nordeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-12-31,Sudeste,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-08-19,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-03-28,Nordeste,Loja online,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-11-20,Centro-Oeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-10-24,Sul,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-05-25,Nordeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-05-04,Centro-Oeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-12-01,Sudeste,Loja física,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-02-04,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-10-14,Norte,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-12-16,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-12-24,Sudeste,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-05-15,Norte,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-04-28,Sul,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-06-09,Sudeste,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-03-07,Nordeste,Loja física,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-01-14,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-22,Sudeste,Loja online,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-01-24,Centro-Oeste,Marketplace,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-08-11,Nordeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-03-10,Sudeste,Loja física,Mel orgânico 300g,Mercearia,4,44.90,179.60,sim
+2025-10-19,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-04-21,Nordeste,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-03-02,Sul,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-09-28,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-05-13,Sudeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-11-29,Nordeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-10-31,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-17,Norte,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-25,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-01-09,Centro-Oeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-03-10,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-11-28,Centro-Oeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,sim
+2025-03-13,Centro-Oeste,Marketplace,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-06-20,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-02-13,Sudeste,Loja online,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-12-28,Norte,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-04-12,Nordeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-24,Sudeste,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-12-24,Norte,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-05-31,Nordeste,,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-01-26,Sudeste,Loja online,Chá verde 100g,Bebidas,5,21.50,107.50,sim
+2025-01-27,Sul,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-03-06,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-07-12,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-23,Sudeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-11-17,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-08-05,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-08-31,Norte,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-16,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-07-19,Sul,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-04-16,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-09-03,Nordeste,Loja online,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-05-18,Sul,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-19,Sul,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-03,Sudeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-02-24,Norte,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-10-19,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-02-08,Centro-Oeste,Marketplace,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-12-21,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-11-22,Norte,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-01-27,Norte,Loja online,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-10-30,Norte,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-25,Sudeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-10-03,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-06-07,Norte,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-11-12,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-07-20,Norte,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,sim
+2025-08-15,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-03-24,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-01-31,Sudeste,Loja online,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-04-26,Norte,Marketplace,Caneca de cerâmica,Utensílios,2,59.00,118.00,sim
+2025-11-11,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-05-04,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-01-19,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-02-18,Sudeste,Marketplace,Granola 500g,Mercearia,6,27.00,162.00,sim
+2025-12-05,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-06,Centro-Oeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-09-21,Sudeste,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-12-30,Sudeste,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-11-07,Norte,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-02-02,Norte,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,sim
+2025-02-27,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-04,Sudeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,sim
+2025-11-18,Sudeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-03-20,Centro-Oeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-01,Sul,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-01-05,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-06-30,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-02-03,Nordeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-03-13,Sul,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-11-14,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-06-26,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-25,Sudeste,Loja online,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-11-13,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-09-30,Sul,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-12-06,Nordeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-09-30,Sudeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-12-23,Sudeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-08-14,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-03-06,Sudeste,Loja online,Granola 500g,Mercearia,5,27.00,135.00,sim
+2025-03-09,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-05-15,Centro-Oeste,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-05-31,Sudeste,Loja física,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-03-12,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-24,Sul,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-06-23,Sudeste,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-06-11,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-11-22,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-27,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-06-17,Nordeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-01-25,Norte,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-21,Sul,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-02-02,Nordeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,sim
+2025-03-30,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-06-30,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-05,Nordeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,sim
+2025-04-25,Sul,Loja online,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-02-09,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-11-30,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-01,Centro-Oeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-03-13,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-11-23,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-05-09,Sudeste,Loja online,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-11-21,Sul,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-01-16,Centro-Oeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-30,Sudeste,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-12-14,Nordeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-07-21,Norte,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-10-07,Sudeste,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-08-30,Norte,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-28,Sul,Marketplace,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-12-07,Sul,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-10-15,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-05-02,Centro-Oeste,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-11-28,Nordeste,Loja online,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-05-13,Sul,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-07,Norte,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-12-26,Sudeste,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-07-11,Norte,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-07-29,Norte,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-09-07,Sudeste,Loja online,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-09-27,Norte,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-07-01,Centro-Oeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-06-25,Sudeste,Loja física,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-01-30,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-10,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-07-25,Sul,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-10-25,Sul,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-06-28,Norte,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-03-18,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-12-26,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-12-01,Sudeste,Loja online,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-05-14,Norte,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-03-22,Centro-Oeste,,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-03-05,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-07-14,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-05-10,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-15,Nordeste,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-11-12,Nordeste,Loja online,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-04-17,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-11-04,Centro-Oeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-07-01,Nordeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-12-10,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-02-16,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-04-25,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-08-30,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-08-27,Sudeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-06-06,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-11-15,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-09-15,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-07-02,Sul,Loja online,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-03-26,Sul,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-02-22,Nordeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-11-27,Norte,Marketplace,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-04-18,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-10-15,Sudeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-11-18,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-13,Sul,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-08-31,Centro-Oeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-04-08,Sul,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-11-10,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-05-26,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-24,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-06-16,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-08-06,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-01-07,Nordeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-28,Sudeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-06-13,Norte,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-08-02,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-09-21,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-21,Sul,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-08-25,Centro-Oeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-01-22,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-12-31,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-05-23,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-08-24,Sul,Marketplace,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-06-23,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-05-29,Norte,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-05-08,Centro-Oeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-09-21,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-04-16,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-10-06,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-05-15,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-01-27,Nordeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-08-21,Centro-Oeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-07-08,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-10-03,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-01-07,Sudeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-01-08,Sudeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,sim
+2025-10-06,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-02-07,Nordeste,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-10-07,Nordeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-02-25,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-07-06,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-10,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-07-03,Norte,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-06-28,Sudeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-03-06,Sul,Loja online,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-02-13,Sudeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-11-21,Centro-Oeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-02-28,Nordeste,Marketplace,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-06-15,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-02-12,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-03-24,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-20,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-12-27,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-07,Nordeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-11-10,Nordeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-12-29,Sul,Marketplace,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-07-06,Centro-Oeste,Loja física,Granola 500g,Mercearia,4,27.00,108.00,não
+2025-11-01,Nordeste,,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-04-21,Norte,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-22,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-05-16,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-02-04,Sudeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-02-16,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-07-25,Sul,Loja física,Granola 500g,Mercearia,5,27.00,135.00,sim
+2025-01-12,Norte,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-06-04,Norte,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-10-03,Nordeste,Marketplace,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-03-31,Sul,Loja física,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-04-22,Sudeste,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-02-21,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-04,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-03-09,Nordeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-11-08,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-02-03,Sudeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-04-15,Sul,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-12-25,Nordeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-24,Nordeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-02-24,Sudeste,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-05-10,Nordeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-11-10,Sudeste,Loja online,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-01-27,Nordeste,Loja online,Prensa francesa,Utensílios,5,129.00,645.00,sim
+2025-01-13,Sudeste,Loja física,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-02-11,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-11-23,Nordeste,,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-13,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-08-22,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,sim
+2025-12-04,Sudeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-05-19,Sudeste,Loja online,Prensa francesa,Utensílios,5,129.00,645.00,não
+2025-08-22,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-07-12,Nordeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-12-18,Sudeste,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-04-20,Nordeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-12-06,Norte,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-05-16,Sul,Loja física,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-02-06,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-03-02,Sul,Marketplace,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-10-10,Sudeste,Loja física,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-02-18,Sudeste,Loja online,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-11-24,Nordeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-10-09,Sudeste,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-02-13,Sudeste,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-01-27,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-11-24,Sudeste,Marketplace,Prensa francesa,Utensílios,4,129.00,516.00,sim
+2025-08-16,Sul,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-06-09,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-19,Norte,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-07-08,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-07-07,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-03-09,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-06-09,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-09,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-12-01,Sul,Loja física,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-12-07,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,sim
+2025-05-17,Sul,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-03-25,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-10-12,Norte,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-22,Sudeste,Marketplace,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-08-22,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-11-15,Centro-Oeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,sim
+2025-08-09,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-29,Sul,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-08-08,Nordeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-10-23,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-11-26,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-03-28,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,sim
+2025-03-04,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-12-24,Sudeste,Marketplace,Prensa francesa,Utensílios,6,129.00,774.00,não
+2025-05-28,Nordeste,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-08-02,Sudeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-20,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-04-10,Norte,Loja física,Café especial 250g,Bebidas,6,38.90,233.40,sim
+2025-08-11,Sul,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-10-25,Sudeste,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-18,Norte,,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-25,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-06-12,Sudeste,Loja física,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-05-27,Sul,Marketplace,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-06-20,Nordeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-05-09,Sudeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-10-26,Sudeste,Loja online,Prensa francesa,Utensílios,6,129.00,774.00,sim
+2025-09-19,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-02-21,Sudeste,Loja online,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-04-17,Sul,Loja online,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-02-08,Nordeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-06-10,Nordeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-01-21,Nordeste,Loja física,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-06-24,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-09-19,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-07-30,Nordeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,sim
+2025-05-26,Sul,Loja online,Granola 500g,Mercearia,6,27.00,162.00,não
+2025-02-03,Sudeste,Loja online,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-05-05,Sudeste,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-06-25,Sudeste,Loja online,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-11-07,Sudeste,Loja física,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-02-06,Sudeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,sim
+2025-08-15,Sul,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-08-25,Centro-Oeste,Loja online,Chá verde 100g,Bebidas,5,21.50,107.50,não
+2025-05-25,Centro-Oeste,Marketplace,Caneca de cerâmica,Utensílios,6,59.00,354.00,sim
+2025-01-14,Nordeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-08-04,Sudeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-05-08,Sudeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,sim
+2025-03-23,Sudeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-10-03,Norte,Marketplace,Caneca de cerâmica,Utensílios,3,59.00,177.00,sim
+2025-12-14,Sul,Marketplace,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-11-12,Sudeste,Loja física,Prensa francesa,Utensílios,4,129.00,516.00,não
+2025-01-02,Sudeste,Loja online,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-06-18,Sudeste,Marketplace,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-06-21,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-04-22,Sudeste,Marketplace,Chá verde 100g,Bebidas,6,21.50,129.00,sim
+2025-11-08,Sudeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-09-01,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-01-10,Sudeste,Marketplace,Café especial 250g,Bebidas,3,38.90,116.70,não
+2025-03-27,Centro-Oeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-10-03,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-12-07,Sul,Loja online,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-02-27,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-06,Norte,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-04-08,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-06-23,Centro-Oeste,Loja física,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-02-06,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-09-03,Centro-Oeste,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-10-13,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,sim
+2025-01-11,Sudeste,Loja online,Chá verde 100g,Bebidas,4,21.50,86.00,sim
+2025-08-17,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-01-21,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-06,Nordeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,sim
+2025-07-23,Sul,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-04-05,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-19,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-02-03,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-09-06,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-22,Sul,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-10-14,Sudeste,Loja física,Chá verde 100g,Bebidas,6,21.50,129.00,não
+2025-03-05,Sudeste,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-11-28,Norte,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-01-28,Sul,Loja online,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-04-28,Sul,Loja física,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-02-08,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-01-29,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-08-09,Nordeste,Marketplace,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-11-15,Nordeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-02-26,Nordeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-07-25,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,sim
+2025-02-06,Sudeste,Loja física,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-03-14,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-07-27,Centro-Oeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-02-19,Sudeste,Loja online,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-03-18,Sudeste,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-03-13,Centro-Oeste,Marketplace,Café especial 250g,Bebidas,6,38.90,233.40,não
+2025-02-24,Nordeste,Loja física,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-08-07,Sul,Loja online,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-03-07,Nordeste,Loja física,Caneca de cerâmica,Utensílios,6,59.00,354.00,não
+2025-07-21,Sudeste,Marketplace,Café especial 250g,Bebidas,4,38.90,155.60,sim
+2025-09-21,Sudeste,Marketplace,Granola 500g,Mercearia,4,27.00,108.00,sim
+2025-07-09,Sul,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-11-19,Sudeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-04-13,Norte,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-11-25,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-09-13,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-07-22,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-05-27,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-10-27,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-03-29,Sudeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-01-27,Nordeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-03-20,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-10-13,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-12,Sul,Marketplace,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-10-19,Sudeste,Loja online,Caneca de cerâmica,Utensílios,2,59.00,118.00,não
+2025-12-08,Sudeste,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-12-13,Nordeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-10-22,Norte,Marketplace,Granola 500g,Mercearia,3,27.00,81.00,sim
+2025-04-25,Sudeste,Loja física,Chá verde 100g,Bebidas,3,21.50,64.50,sim
+2025-08-21,Sudeste,Loja física,Mel orgânico 300g,Mercearia,5,44.90,224.50,sim
+2025-07-12,Sudeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,sim
+2025-02-25,Sudeste,Loja online,Caneca de cerâmica,Utensílios,5,59.00,295.00,não
+2025-07-20,Nordeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,sim
+2025-10-13,Sudeste,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-02-22,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-15,Sul,Marketplace,Mel orgânico 300g,Mercearia,4,44.90,179.60,sim
+2025-02-23,Centro-Oeste,,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-01-04,Sul,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,sim
+2025-10-07,Sudeste,,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-05-21,Nordeste,Loja online,Café especial 250g,Bebidas,4,38.90,155.60,não
+2025-09-18,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-12-23,Centro-Oeste,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-03-24,Nordeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,sim
+2025-02-05,Sudeste,Loja online,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-10-13,Sul,Marketplace,Mel orgânico 300g,Mercearia,4,44.90,179.60,não
+2025-09-28,Centro-Oeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-01-17,Nordeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,não
+2025-02-12,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-05-23,Nordeste,Loja física,Mel orgânico 300g,Mercearia,3,44.90,134.70,sim
+2025-02-24,Norte,Loja online,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-09-28,Sul,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-08-15,Sudeste,Marketplace,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-07-18,Sudeste,Marketplace,Caneca de cerâmica,Utensílios,4,59.00,236.00,não
+2025-03-07,Norte,Loja física,Mel orgânico 300g,Mercearia,4,44.90,179.60,sim
+2025-04-16,Centro-Oeste,Loja física,Café especial 250g,Bebidas,2,38.90,77.80,não
+2025-10-23,Norte,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-09-05,Sul,Loja física,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-09-28,Nordeste,Loja física,Chá verde 100g,Bebidas,1,21.50,21.50,não
+2025-08-05,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,2,129.00,258.00,não
+2025-02-18,Sul,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-04-18,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-12-12,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-09-21,Centro-Oeste,Loja física,Mel orgânico 300g,Mercearia,6,44.90,269.40,não
+2025-11-15,Nordeste,Loja física,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-10-20,Nordeste,Loja online,Mel orgânico 300g,Mercearia,3,44.90,134.70,não
+2025-03-21,Norte,Marketplace,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-11-29,Sudeste,Loja online,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-08-06,Sudeste,Marketplace,Café especial 250g,Bebidas,5,38.90,194.50,não
+2025-07-08,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-04-29,Sudeste,Loja física,Caneca de cerâmica,Utensílios,3,59.00,177.00,não
+2025-05-31,Centro-Oeste,Marketplace,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-03-19,Sul,Loja física,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-18,Sudeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-10-03,Sul,Loja online,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-06-08,Sul,Loja online,Mel orgânico 300g,Mercearia,5,44.90,224.50,não
+2025-08-04,Nordeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-12-09,Sul,Loja online,Caneca de cerâmica,Utensílios,1,59.00,59.00,não
+2025-12-19,Sudeste,Marketplace,Prensa francesa,Utensílios,3,129.00,387.00,não
+2025-10-10,Nordeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,sim
+2025-01-03,Sudeste,Loja online,Mel orgânico 300g,Mercearia,1,44.90,44.90,não
+2025-12-17,Sudeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-06-12,Centro-Oeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-11-28,Sul,Loja online,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-11-16,Sudeste,Loja online,Mel orgânico 300g,Mercearia,2,44.90,89.80,não
+2025-01-27,Sul,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-08-18,Centro-Oeste,Marketplace,Chá verde 100g,Bebidas,2,21.50,43.00,não
+2025-08-08,Nordeste,Loja física,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-07-10,Sudeste,Loja online,Prensa francesa,Utensílios,5,129.00,645.00,não
+2025-02-20,Sudeste,Loja física,Café especial 250g,Bebidas,1,38.90,38.90,não
+2025-01-29,Centro-Oeste,Loja física,Chá verde 100g,Bebidas,3,21.50,64.50,sim
+2025-04-23,Sudeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,sim
+2025-12-24,Sudeste,Loja online,Granola 500g,Mercearia,3,27.00,81.00,não
+2025-01-24,Sudeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-07-03,Nordeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,não
+2025-12-12,Nordeste,Loja online,Granola 500g,Mercearia,1,27.00,27.00,sim
+2025-01-04,Nordeste,Marketplace,Granola 500g,Mercearia,1,27.00,27.00,não
+2025-08-20,Centro-Oeste,Marketplace,Prensa francesa,Utensílios,1,129.00,129.00,sim
+2025-06-28,Sudeste,Loja online,Chá verde 100g,Bebidas,3,21.50,64.50,não
+2025-11-01,Sul,Loja física,Chá verde 100g,Bebidas,4,21.50,86.00,não
+2025-11-21,Sudeste,Marketplace,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-11-06,Sudeste,Loja online,Granola 500g,Mercearia,2,27.00,54.00,não
+2025-01-26,Nordeste,Loja física,Granola 500g,Mercearia,5,27.00,135.00,sim
+2025-10-17,Sudeste,Loja online,Prensa francesa,Utensílios,1,129.00,129.00,sim
