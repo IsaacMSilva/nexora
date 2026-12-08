@@ -1,0 +1,18 @@
+services:
+  nexora:
+    build: .
+    image: nexora:latest
+    ports:
+      - "3333:3333"
+    environment:
+      # Origem pela qual o navegador acessa o app (proteção contra CSRF).
+      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:3333}
+      # Em produção com HTTPS deixe "true". Para testar em http://localhost, "false".
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - nexora-data:/data
+    restart: unless-stopped
+
+volumes:
+  nexora-data:

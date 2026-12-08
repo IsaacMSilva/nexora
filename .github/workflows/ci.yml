@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+      - name: Tipos (API e web)
+        run: npm run typecheck
+      - name: Testes da API
+        run: npm test
+      - name: Build do front-end
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build da imagem
+        run: docker build -t nexora:ci .
+      - name: Smoke test
+        run: |
+          docker run -d --name nexora -p 3333:3333 nexora:ci
+          for i in $(seq 1 20); do
+            curl -fs http://localhost:3333/api/health && break
+            sleep 1
+          done
+          curl -fs http://localhost:3333/api/health
+          curl -fs http://localhost:3333/ | grep -q '<div id="root">'
+          docker rm -f nexora
