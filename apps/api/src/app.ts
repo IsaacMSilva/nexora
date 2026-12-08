@@ -1,5 +1,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
+import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { existsSync } from 'node:fs';
@@ -78,8 +79,10 @@ export function createApp(db: DB, config: Config) {
   // Em produção a própria API serve o front-end compilado (uma única origem, sem CORS).
   if (config.WEB_DIST && existsSync(config.WEB_DIST)) {
     const dist = resolve(config.WEB_DIST);
-    app.use(express.static(dist, { index: false, maxAge: '1h' }));
-    app.get(/^(?!\/api\/).*/, (_req, res) => res.sendFile(resolve(dist, 'index.html')));
+    // Servidor único (Docker): limite em memória basta para frear varreduras e excesso de requisições.
+    const pages = rateLimit({ windowMs: 60_000, limit: 600, standardHeaders: 'draft-8', legacyHeaders: false });
+    app.use(pages, express.static(dist, { index: false, maxAge: '1h' }));
+    app.get(/^(?!\/api\/).*/, pages, (_req, res) => res.sendFile(resolve(dist, 'index.html')));
   }
 
   app.use(errorHandler);

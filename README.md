@@ -4,6 +4,8 @@ Plataforma de análise de dados: envie uma planilha do Excel ou um CSV, veja o p
 
 Projeto de portfólio de **Isaac Mangelli Silva**.
 
+**Ver online:** https://nexora-six-gules.vercel.app (crie uma conta e use a planilha de exemplo)
+
 ![Perfil das colunas](docs/colunas.jpg)
 
 ## Funcionalidades
@@ -38,24 +40,29 @@ Projeto de portfólio de **Isaac Mangelli Silva**.
 
 | Camada | Tecnologias |
 | --- | --- |
-| API | Node.js 24 (TypeScript nativo), Express 5, `node:sqlite`, zod, helmet, express-rate-limit, multer, csv-parse, SheetJS (leitura de Excel/ODS), pino |
+| API | Node.js 24 (TypeScript nativo), Express 5, PostgreSQL (`pg`; PGlite no desenvolvimento), zod, helmet, express-rate-limit, multer, csv-parse, SheetJS (leitura de Excel/ODS), pino |
 | Web | React 19, Vite, TypeScript, gráficos e robô próprios em SVG, animações em CSS |
 | Testes | Vitest e Supertest |
-| Infra | Docker (multi-stage), docker-compose, GitHub Actions |
+| Infra | Vercel (CDN + função serverless), Neon (Postgres), Docker, GitHub Actions, CodeQL, Dependabot |
 
 ## Arquitetura
 
 ```
 apps/
-  api/   API REST + SQLite. Em produção também serve o front-end compilado.
+  api/   API REST + Postgres. No Docker também serve o front-end compilado.
     src/analytics/  leitura de CSV e de planilhas (Excel/ODS), inferência de tipos, estatísticas e montagem de consultas
     src/auth/       hash de senha (scrypt) e sessões
+    src/middleware/ sessão, CSRF e rate limit guardado no banco
+    src/vercel.ts   entrada da função serverless na Vercel
     src/routes/     auth, datasets, dashboards
   web/   SPA em React
 samples/ gerador de dados SINTÉTICOS para testar o app
+scripts/build-vercel.mjs  monta o pacote da Vercel (.vercel/output)
 ```
 
-As linhas de cada dataset ficam em uma tabela SQLite como JSON; as consultas usam `json_extract` com o caminho da coluna passado como **parâmetro**, nunca concatenado no SQL.
+As linhas de cada dataset ficam numa tabela Postgres como `JSONB`; as consultas usam `data ->> $n` com o nome da coluna passado como **parâmetro**, nunca concatenado no SQL.
+
+**Banco de dados:** com `DATABASE_URL` o app usa esse Postgres (em produção, o Neon). Sem ela, usa o [PGlite](https://pglite.dev), o mesmo Postgres compilado para WebAssembly rodando dentro do Node: não precisa instalar nada para desenvolver, e os testes rodam contra Postgres de verdade.
 
 ## Como rodar
 
@@ -68,6 +75,8 @@ npm run dev:api           # API em http://localhost:3333
 npm run dev:web           # site em http://localhost:5173
 ```
 
+No desenvolvimento os dados ficam em `apps/api/data/pg` (PGlite).
+
 Para testar, clique em **Usar planilha de exemplo** na tela inicial ou envie `samples/vendas-sinteticas.csv` (1.200 linhas geradas por `samples/generate.mjs`, que também grava a cópia usada pelo botão em `apps/web/public/exemplos/`). **São dados fictícios**, criados só para demonstração.
 
 > No Windows, se o PowerShell bloquear o `npm` ("a execução de scripts foi desabilitada"), use `npm.cmd` no lugar de `npm`.
@@ -78,11 +87,20 @@ Para testar, clique em **Usar planilha de exemplo** na tela inicial ou envie `sa
 docker compose up --build   # http://localhost:3333
 ```
 
-Os dados ficam no volume `nexora-data`. Atrás de HTTPS, defina `COOKIE_SECURE=true` e `APP_ORIGINS` com o endereço público.
+Os dados ficam no volume `nexora-data` (PGlite) ou num Postgres externo, se você definir `DATABASE_URL`. Atrás de HTTPS, defina `COOKIE_SECURE=true`.
+
+### Vercel + Neon (produção)
+
+1. Crie o projeto na Vercel e conecte este repositório (cada push no `main` publica sozinho).
+2. Na aba **Storage**, adicione um banco **Neon** e conecte ao projeto. A integração cria a variável `DATABASE_URL`; nenhuma senha vai para o código.
+3. O `vercel.json` já manda a Vercel rodar `npm run build:vercel`, que gera o site estático e a função da API.
+4. As tabelas são criadas sozinhas na primeira requisição (migrações com lock no banco).
+
+Na Vercel o limite de upload é 4 MB (a plataforma aceita até 4,5 MB por requisição).
 
 ### Variáveis de ambiente
 
-Veja [.env.example](.env.example). Nenhuma chave externa é necessária.
+Veja [.env.example](.env.example). Em produção, a única variável secreta é `DATABASE_URL`, que fica nas configurações da Vercel. Nunca coloque o `.env` no Git.
 
 ## Scripts
 
@@ -91,6 +109,7 @@ Veja [.env.example](.env.example). Nenhuma chave externa é necessária.
 | `npm test` | testes da API |
 | `npm run typecheck` | checagem de tipos da API e do front |
 | `npm run build` | build do front-end |
+| `npm run build:vercel` | pacote da Vercel em `.vercel/output` |
 | `npm start` | inicia a API |
 
 ## API
@@ -103,8 +122,10 @@ Todas as rotas ficam em `/api`. Rotas de dados exigem sessão.
 | POST | `/auth/register` | criar conta |
 | POST | `/auth/login` | entrar |
 | POST | `/auth/logout` | sair |
+| POST | `/auth/logout-all` | sair de todos os aparelhos |
 | GET | `/auth/me` | usuário atual |
 | GET | `/datasets` | listar datasets |
+| GET | `/datasets/limits` | limites de envio (tamanho e linhas) |
 | POST | `/datasets` | enviar planilha ou CSV (`multipart/form-data`, campo `file`) |
 | GET | `/datasets/:id` | dataset com perfil das colunas |
 | PATCH | `/datasets/:id` | renomear |
@@ -119,21 +140,27 @@ Todas as rotas ficam em `/api`. Rotas de dados exigem sessão.
 
 ## Segurança
 
-- Senhas com scrypt e comparação em tempo constante; login responde igual para e-mail inexistente e senha errada.
-- Sessões opacas: o banco guarda só o hash SHA-256 do token; cookie httpOnly, SameSite=Lax e Secure em produção.
-- Proteção CSRF por verificação de `Origin`; rate limit nas rotas de autenticação.
-- Cada usuário só acessa os próprios dados (recursos de outros retornam 404).
-- Planilhas são lidas sem executar macros nem recalcular fórmulas, com limite de tamanho, linhas e colunas.
-- Consultas validadas com zod e parametrizadas; CSV exportado neutraliza fórmulas (`=`, `+`, `-`, `@`).
-- Cabeçalhos de segurança com helmet (CSP restritiva); logs sem cookies nem senhas.
+Resumo abaixo; o relatório completo (o que foi verificado, corrigido e o que ainda depende de configuração) está em [SECURITY.md](SECURITY.md).
+
+- **Senhas:** scrypt com o custo mínimo da OWASP (N=2^17) e comparação em tempo constante; contas antigas são re-hasheadas no login. O login responde igual para e-mail inexistente e senha errada.
+- **Sessões:** token opaco (o banco guarda só o SHA-256), cookie `__Host-` HttpOnly, Secure e SameSite=Lax; expiração, logout e "sair de todos os aparelhos".
+- **Força bruta:** limites por IP e por conta (credential stuffing), guardados no Postgres para valer entre todas as instâncias serverless; campo-armadilha contra robôs no cadastro.
+- **CSRF e clickjacking:** verificação de `Origin`, CSP com `frame-ancestors 'none'`.
+- **Acesso:** cada usuário só vê os próprios dados (outros recursos respondem 404); ids validados antes de ir ao banco.
+- **Consultas:** validadas com zod e parametrizadas; nomes de coluna nunca entram no texto do SQL.
+- **Uploads:** conteúdo real conferido (assinatura do arquivo), bloqueio de zip bombs, limites de tamanho, linhas, colunas e datasets por conta; arquivos só em memória, sem executar macros nem fórmulas. O CSV exportado neutraliza fórmulas.
+- **Cabeçalhos:** CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy e COOP no site e na API; respostas da API com `Cache-Control: no-store`.
+- **Logs:** sem senhas, cookies, tokens ou e-mails.
+- **Contínuo:** `npm audit` e testes na CI, CodeQL semanal, Dependabot e varredura de segredos do GitHub.
 
 ## Testes
 
-56 testes cobrindo inferência, estatísticas, leitura de CSV, leitura de planilhas em 7 formatos (com datas, abas vazias, erros de fórmula e limites), segurança das consultas, autenticação, CSRF, isolamento entre usuários, datasets, consultas, exportação e dashboards. A CI roda auditoria de dependências, tipos, testes, build e um teste de fumaça da imagem Docker.
+70 testes, rodando contra Postgres (PGlite), cobrindo inferência, estatísticas, leitura de CSV, leitura de planilhas em 7 formatos (com datas, abas vazias, erros de fórmula e limites), segurança das consultas, autenticação, limites de tentativas por IP e por conta, sessões, cabeçalhos, conteúdo real de uploads, zip bombs, CSRF, isolamento entre usuários, datasets, consultas, exportação e dashboards. A CI roda auditoria de dependências, tipos, testes, build, o pacote da Vercel, um teste de fumaça da imagem Docker e o CodeQL.
 
 ## Limitações
 
-- SQLite atende bem um único servidor; para vários servidores seria preciso migrar para Postgres.
+- Na Vercel, uploads de até 4 MB (limite da plataforma). Para arquivos maiores, use o Docker.
+- O plano gratuito do Neon tem armazenamento limitado; por isso cada conta tem teto de datasets (`MAX_DATASETS`).
 - De uma planilha com várias abas, só uma é importada por vez (a primeira com dados).
 - Planilhas protegidas por senha precisam ter a senha removida antes do envio.
 - O formato do Apple Numbers (`.numbers`) não é aceito; exporte para `.xlsx` antes.
