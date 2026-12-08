@@ -79,6 +79,8 @@ No desenvolvimento os dados ficam em `apps/api/data/pg` (PGlite).
 
 Para testar, clique em **Usar planilha de exemplo** na tela inicial ou envie `samples/vendas-sinteticas.csv` (1.200 linhas geradas por `samples/generate.mjs`, que também grava a cópia usada pelo botão em `apps/web/public/exemplos/`). **São dados fictícios**, criados só para demonstração.
 
+Para um teste maior, use `samples/pedidos-loja-ficticia.xlsx` (ou o `.csv`): 8.000 pedidos de uma loja online fictícia, de 2024 a 2025, com 20 colunas (datas com hora, valores, sim/não e campos vazios de propósito) e uma aba **Dicionário** explicando cada coluna. É gerado por `samples/generate-pedidos.mjs`.
+
 > No Windows, se o PowerShell bloquear o `npm` ("a execução de scripts foi desabilitada"), use `npm.cmd` no lugar de `npm`.
 
 ### Docker
