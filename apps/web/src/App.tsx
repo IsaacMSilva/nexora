@@ -58,8 +58,8 @@ export function App() {
   if (user === undefined) return <div className="boot"><Logo /><Spinner /></div>;
   if (user === null) return <AuthPage onAuth={setUser} />;
 
-  const logout = async () => {
-    await api.logout().catch(() => {});
+  const logout = async (everywhere: boolean) => {
+    await (everywhere ? api.logoutAll() : api.logout()).catch(() => {});
     setUser(null);
     setDatasets([]);
     setDashboards([]);

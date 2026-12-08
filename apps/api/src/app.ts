@@ -10,6 +10,7 @@ import { errorHandler, notFoundHandler } from './errors.ts';
 import { createLogger } from './logger.ts';
 import { loadUser, requireAuth } from './middleware/auth.ts';
 import { checkOrigin } from './middleware/origin.ts';
+import { sessionCookieName } from './auth/sessions.ts';
 import { authRoutes } from './routes/auth.ts';
 import { datasetRoutes } from './routes/datasets.ts';
 import { dashboardRoutes } from './routes/dashboards.ts';
@@ -36,9 +37,15 @@ export function createApp(db: DB, config: Config) {
           upgradeInsecureRequests: config.cookieSecure ? [] : null,
         },
       },
-      strictTransportSecurity: config.cookieSecure,
+      strictTransportSecurity: config.cookieSecure ? { maxAge: 63_072_000, includeSubDomains: true } : false,
+      crossOriginResourcePolicy: { policy: 'same-origin' },
     }),
   );
+  // Recursos do navegador que o app não usa ficam desligados para qualquer script.
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+    next();
+  });
   app.use(
     pinoHttp({
       logger,
@@ -52,10 +59,15 @@ export function createApp(db: DB, config: Config) {
   );
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
-  app.use('/api', checkOrigin(config.APP_ORIGINS), loadUser(db));
+  // Respostas da API têm dados da conta: nenhum cache (navegador, proxy ou CDN) deve guardá-las.
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+  app.use('/api', checkOrigin(config.APP_ORIGINS), loadUser(db, sessionCookieName(config.cookieSecure)));
 
-  app.get('/api/health', (_req, res) => {
-    db.prepare('SELECT 1').get();
+  app.get('/api/health', async (_req, res) => {
+    await db.query('SELECT 1');
     res.json({ status: 'ok' });
   });
   app.use('/api/auth', authRoutes(db, config));

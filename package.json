@@ -2,7 +2,7 @@
   "name": "nexora",
   "version": "1.0.0",
   "private": true,
-  "description": "Plataforma SaaS de análise de dados: envie um CSV, entenda cada coluna, monte consultas visuais e organize tudo em dashboards.",
+  "description": "Plataforma SaaS de análise de dados: envie uma planilha do Excel ou um CSV, entenda cada coluna, monte consultas visuais e organize tudo em dashboards.",
   "license": "MIT",
   "author": "Isaac Mangelli Silva",
   "type": "module",
@@ -19,6 +19,7 @@
     "build": "npm run build -w apps/web",
     "start": "npm run start -w apps/api",
     "test": "npm test -w apps/api",
-    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web"
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "build:vercel": "node scripts/build-vercel.mjs"
   }
 }

@@ -99,8 +99,8 @@ describe('leitura de planilhas', () => {
 describe('upload de planilhas pela API', () => {
   const config = loadConfig({ NODE_ENV: 'test', APP_ORIGINS: 'http://localhost:5173', MAX_ROWS: '1000' });
   let app: ReturnType<typeof createApp>;
-  beforeEach(() => {
-    app = createApp(openDatabase(':memory:'), config);
+  beforeEach(async () => {
+    app = createApp(await openDatabase({ path: ':memory:' }), config);
   });
 
   it('importa um .xlsx e responde consultas sobre ele', async () => {

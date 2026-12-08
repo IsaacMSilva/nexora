@@ -10,6 +10,8 @@ services:
       # Em produção com HTTPS deixe "true". Para testar em http://localhost, "false".
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Opcional: Postgres externo. Vazio = banco embutido (PGlite) no volume nexora-data.
+      DATABASE_URL: ${DATABASE_URL:-}
     volumes:
       - nexora-data:/data
     restart: unless-stopped

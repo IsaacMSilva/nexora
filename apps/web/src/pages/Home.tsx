@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../api';
 import type { DashboardSummary, DatasetSummary, User } from '../types';
 import { navigate, linkProps } from '../router';
@@ -36,9 +36,20 @@ export function HomePage({ user, datasets, dashboards, refresh }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [boardError, setBoardError] = useState<unknown>(null);
+  const [maxMb, setMaxMb] = useState<number | null>(null);
+
+  useEffect(() => {
+    api.limits().then((l) => setMaxMb(l.maxUploadMb), () => {});
+  }, []);
 
   async function send(file: File | undefined) {
     if (!file) return;
+    // Avisa antes de enviar: o servidor recusaria do mesmo jeito, mas assim a pessoa não espera à toa.
+    if (maxMb && file.size > maxMb * 1024 * 1024) {
+      setError(new Error(`O arquivo tem ${(file.size / 1024 / 1024).toFixed(1).replace('.', ',')} MB; o limite é ${maxMb} MB. Salve só a aba que importa ou remova colunas que não vai usar.`));
+      if (input.current) input.current.value = '';
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -123,7 +134,7 @@ export function HomePage({ user, datasets, dashboards, refresh }: Props) {
           <span className="drop-icon"><Icon name="upload" size={26} /></span>
           <span className="drop-text">
             <strong>{busy ? 'Lendo o arquivo e calculando o perfil das colunas…' : drag ? 'Pode soltar!' : 'Solte sua planilha aqui ou clique para escolher'}</strong>
-            <span>Excel (.xlsx, .xls, .xlsb, .xlsm), LibreOffice (.ods), CSV, TSV ou TXT. Em planilhas com várias abas, eu uso a primeira que tiver dados.</span>
+            <span>Excel (.xlsx, .xls, .xlsb, .xlsm), LibreOffice (.ods), CSV, TSV ou TXT. Em planilhas com várias abas, eu uso a primeira que tiver dados.{maxMb ? ` Até ${maxMb} MB.` : ''}</span>
             <span className="drop-formats" aria-hidden="true">
               {['XLSX', 'XLS', 'XLSB', 'ODS', 'CSV'].map((f) => <i key={f}>{f}</i>)}
             </span>

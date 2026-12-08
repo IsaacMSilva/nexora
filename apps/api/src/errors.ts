@@ -32,6 +32,11 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
     res.status(err.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ error: { code: 'upload_error', message } });
     return;
   }
+  // Envio multipart malformado (cabeçalho inválido, formulário cortado): erro do cliente, não do servidor.
+  if (err instanceof Error && /^(Malformed part header|Unexpected end of form|Multipart: Boundary not found|Malformed urlencoded form)/.test(err.message)) {
+    res.status(400).json({ error: { code: 'upload_error', message: 'Falha no envio do arquivo.' } });
+    return;
+  }
   if (err?.type === 'entity.parse.failed') {
     res.status(400).json({ error: { code: 'invalid_json', message: 'JSON malformado.' } });
     return;

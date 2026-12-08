@@ -34,7 +34,13 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/auth/')) onUnauthorized();
     const e = data.error ?? {};
-    throw new ApiError(res.status, e.code ?? 'error', e.message ?? `Erro ${res.status}`, e.issues);
+    // Respostas que não vêm da API (ex.: arquivo grande demais barrado pela hospedagem) também ganham texto claro.
+    const fallback =
+      res.status === 413 ? 'Arquivo grande demais para enviar.'
+      : res.status === 429 ? 'Muitas requisições seguidas. Aguarde um pouco.'
+      : res.status >= 500 ? 'O servidor não respondeu como esperado. Tente de novo em instantes.'
+      : `Erro ${res.status}`;
+    throw new ApiError(res.status, e.code ?? 'error', e.message ?? fallback, e.issues);
   }
   return data as T;
 }
@@ -42,8 +48,11 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 export const api = {
   me: () => request<{ user: User }>('GET', '/auth/me'),
   login: (email: string, password: string) => request<{ user: User }>('POST', '/auth/login', { email, password }),
-  register: (name: string, email: string, password: string) => request<{ user: User }>('POST', '/auth/register', { name, email, password }),
+  register: (name: string, email: string, password: string, website = '') =>
+    request<{ user: User }>('POST', '/auth/register', { name, email, password, website }),
   logout: () => request<void>('POST', '/auth/logout'),
+  logoutAll: () => request<void>('POST', '/auth/logout-all'),
+  limits: () => request<{ maxUploadMb: number; maxRows: number }>('GET', '/datasets/limits'),
 
   datasets: () => request<{ datasets: DatasetSummary[] }>('GET', '/datasets'),
   dataset: (id: string) => request<{ dataset: Dataset }>('GET', `/datasets/${id}`),

@@ -6,6 +6,61 @@ export const SPREADSHEET_EXTENSIONS = ['xlsx', 'xlsm', 'xlsb', 'xls', 'xltx', 'x
 export const isSpreadsheet = (filename: string) =>
   SPREADSHEET_EXTENSIONS.some((ext) => filename.toLowerCase().endsWith(`.${ext}`));
 
+const ZIP_FORMATS = ['xlsx', 'xlsm', 'xlsb', 'xltx', 'xltm', 'ods'];
+const CFB_FORMATS = ['xls', 'xlt'];
+const XML_FORMATS = ['xml', 'fods'];
+const ZIP_MAGIC = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
+const CFB_MAGIC = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+// Limite do conteúdo descompactado de um .xlsx/.ods: barra "zip bombs" (arquivos pequenos que explodem na memória).
+export const MAX_UNZIPPED_BYTES = 300 * 1024 * 1024;
+
+const looksLikeXml = (buf: Buffer) => /^﻿?\s*</.test(buf.subarray(0, 512).toString('utf8'));
+
+/** Soma o tamanho descompactado declarado no diretório central do ZIP, sem descompactar nada. */
+export function zipUncompressedSize(buf: Buffer): number | undefined {
+  // Registro "fim do diretório central" (assinatura 0x06054b50) fica nos últimos 64 KB + 22 bytes.
+  const min = Math.max(0, buf.length - 65_557);
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= min; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) return undefined;
+  const entries = buf.readUInt16LE(eocd + 10);
+  let offset = buf.readUInt32LE(eocd + 16);
+  if (entries === 0xffff || offset === 0xffffffff) return undefined; // ZIP64: não usado por planilhas comuns
+  let total = 0;
+  for (let n = 0; n < entries; n++) {
+    if (offset + 46 > buf.length || buf.readUInt32LE(offset) !== 0x02014b50) return undefined;
+    const size = buf.readUInt32LE(offset + 24);
+    if (size === 0xffffffff) return undefined;
+    total += size;
+    offset += 46 + buf.readUInt16LE(offset + 28) + buf.readUInt16LE(offset + 30) + buf.readUInt16LE(offset + 32);
+  }
+  return total;
+}
+
+/**
+ * Confere o conteúdo real do arquivo, não só a extensão: um .xlsx precisa ser um ZIP,
+ * um .xls um arquivo do Office (ou HTML/XML, que o Excel também salva com essa extensão).
+ */
+export function assertFileContent(buf: Buffer, filename: string) {
+  const ext = filename.toLowerCase().split('.').pop() ?? '';
+  const wrong = () => {
+    throw new HttpError(400, 'invalid_file', `O conteúdo não corresponde a um arquivo .${ext}. Abra no Excel e salve de novo.`);
+  };
+  if (ZIP_FORMATS.includes(ext)) {
+    if (!buf.subarray(0, 4).equals(ZIP_MAGIC)) wrong();
+    const size = zipUncompressedSize(buf);
+    if (size === undefined) wrong();
+    if (size! > MAX_UNZIPPED_BYTES) throw new HttpError(413, 'file_too_large', 'A planilha descompactada é grande demais para ser analisada.');
+  } else if (CFB_FORMATS.includes(ext)) {
+    if (!buf.subarray(0, 8).equals(CFB_MAGIC) && !looksLikeXml(buf)) wrong();
+  } else if (XML_FORMATS.includes(ext)) {
+    if (!looksLikeXml(buf)) wrong();
+  }
+  // CSV/TSV/TXT: o leitor de texto já recusa arquivos binários.
+}
+
 export interface SheetRecords {
   sheet: string;
   records: string[][];

@@ -16,8 +16,8 @@ const SALES = [
 ].join('\n');
 
 let app: ReturnType<typeof createApp>;
-beforeEach(() => {
-  app = createApp(openDatabase(':memory:'), config);
+beforeEach(async () => {
+  app = createApp(await openDatabase({ path: ':memory:' }), config);
 });
 
 async function signUp(email = 'ana@example.com') {

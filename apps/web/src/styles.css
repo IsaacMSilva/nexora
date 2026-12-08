@@ -537,7 +537,8 @@ td.n, th.n { text-align: right; }
 .dialog-body { padding: 22px 24px 24px; display: grid; gap: 16px; }
 .dialog header { display: flex; justify-content: space-between; align-items: center; }
 .dialog h2 { font-size: 1.2rem; letter-spacing: -0.02em; }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.dialog-text { margin: 0; color: var(--muted); max-width: 52ch; }
 .dialog[open] { animation: pop 260ms var(--spring); }
 
 .toasts { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; z-index: 300; justify-items: center; }

@@ -19,10 +19,11 @@ COPY apps/web/package.json apps/web/
 RUN npm ci --omit=dev --ignore-scripts -w apps/api
 
 # ---- 3. Imagem final: só a API, as dependências e o front compilado ----
+# Sem DATABASE_URL os dados ficam no PGlite em /data/pg. Para usar um Postgres externo, defina DATABASE_URL.
 FROM node:24-alpine
 ENV NODE_ENV=production \
     PORT=3333 \
-    DATABASE_PATH=/data/nexora.db \
+    DATABASE_PATH=/data/pg \
     WEB_DIST=/app/web
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules

@@ -113,7 +113,7 @@ describe('construtor de consultas', () => {
     const q = querySchema.parse({ groupBy: evil, metrics: [{ op: 'count' }] });
     const { sql, params } = buildQuery('ds', cols, q);
     expect(sql).not.toContain('DROP');
-    expect(params).toContain(`$."${evil}"`);
+    expect(params).toContain(evil);
   });
 
   it('recusa colunas inexistentes e métricas incompatíveis', () => {

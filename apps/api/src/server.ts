@@ -2,26 +2,29 @@ import { createApp } from './app.ts';
 import { loadConfig } from './config.ts';
 import { openDatabase } from './db.ts';
 import { createLogger } from './logger.ts';
-import { purgeExpiredSessions } from './auth/sessions.ts';
+import { purgeExpired } from './auth/sessions.ts';
 
+// Servidor tradicional (desenvolvimento e Docker). Na Vercel a entrada é apps/api/src/vercel.ts.
 const config = loadConfig();
 const logger = createLogger(config);
-const db = openDatabase(config.DATABASE_PATH);
+const db = await openDatabase({ url: config.DATABASE_URL, path: config.DATABASE_PATH });
 const app = createApp(db, config);
 
-purgeExpiredSessions(db);
-const cleanup = setInterval(() => purgeExpiredSessions(db), 60 * 60_000);
+await purgeExpired(db);
+const cleanup = setInterval(() => purgeExpired(db).catch((err) => logger.error({ err }, 'falha na limpeza')), 60 * 60_000);
 cleanup.unref();
 
 const server = app.listen(config.PORT, () => {
-  logger.info({ port: config.PORT, env: config.NODE_ENV }, `nexora API em http://localhost:${config.PORT}`);
+  logger.info(
+    { port: config.PORT, env: config.NODE_ENV, db: config.DATABASE_URL ? 'postgres' : 'pglite' },
+    `nexora API em http://localhost:${config.PORT}`,
+  );
 });
 
 function shutdown(signal: string) {
   logger.info({ signal }, 'encerrando');
   server.close(() => {
-    db.close();
-    process.exit(0);
+    db.close().finally(() => process.exit(0));
   });
   setTimeout(() => process.exit(1), 10_000).unref();
 }

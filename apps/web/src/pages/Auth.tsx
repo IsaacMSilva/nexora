@@ -22,7 +22,7 @@ export function AuthPage({ onAuth }: { onAuth: (u: User) => void }) {
     setBusy(true);
     setError(null);
     try {
-      const { user } = mode === 'login' ? await api.login(email, password) : await api.register(String(f.get('name')), email, password);
+      const { user } = mode === 'login' ? await api.login(email, password) : await api.register(String(f.get('name')), email, password, String(f.get('website') ?? ''));
       onAuth(user);
     } catch (err) {
       setError(err instanceof ApiError ? err : new ApiError(0, 'unknown', 'Algo deu errado.'));
@@ -68,6 +68,15 @@ export function AuthPage({ onAuth }: { onAuth: (u: User) => void }) {
                 <input name="name" autoComplete="name" required minLength={2} aria-invalid={!!issue('name')} placeholder="Como quer ser chamado" />
                 {issue('name') && <small className="field-error">{issue('name')}</small>}
               </label>
+            )}
+            {register && (
+              // Armadilha para robôs: invisível e fora da ordem de tabulação; pessoas nunca preenchem.
+              <div className="visually-hidden" aria-hidden="true">
+                <label>
+                  Site
+                  <input name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
             )}
             <label>
               E-mail

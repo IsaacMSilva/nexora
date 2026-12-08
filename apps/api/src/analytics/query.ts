@@ -45,98 +45,108 @@ const OP_SQL = { eq: '=', neq: '<>', gt: '>', gte: '>=', lt: '<', lte: '<=' } as
 const BUCKET_LEN = { day: 10, month: 7, year: 4 } as const;
 const METRIC_LABEL = { count: 'Contagem', sum: 'Soma', avg: 'Média', min: 'Mínimo', max: 'Máximo' } as const;
 
-export const jsonPath = (column: string) => `$."${column}"`;
-
 function invalid(message: string): never {
   throw new HttpError(400, 'invalid_query', message);
+}
+
+/** Lista de parâmetros que devolve o marcador ($1, $2…) de cada valor adicionado. */
+class Params {
+  readonly values: unknown[] = [];
+  add(v: unknown) {
+    this.values.push(v);
+    return `$${this.values.length}`;
+  }
+}
+
+/**
+ * Valor de uma coluna do JSON já no tipo certo. O nome da coluna entra como PARÂMETRO
+ * (data ->> $n); o tipo vem do esquema salvo, nunca do usuário.
+ * Datas ficam como texto ISO (AAAA-MM-DD…), que já ordena corretamente.
+ */
+function valueExpr(c: ColumnProfile, p: Params) {
+  const raw = `(data ->> ${p.add(c.name)}::text)`;
+  if (c.type === 'number') return `${raw}::float8`;
+  if (c.type === 'boolean') return `${raw}::boolean`;
+  return raw;
 }
 
 export function buildQuery(datasetId: string, columns: ColumnProfile[], q: Query) {
   const byName = new Map(columns.map((c) => [c.name, c]));
   const col = (name: string) => byName.get(name) ?? invalid(`Coluna inexistente: "${name}".`);
 
+  const p = new Params();
   const select: string[] = [];
-  const selectParams: unknown[] = [];
   const resultCols: QueryResult['columns'] = [];
 
   if (q.groupBy) {
     const g = col(q.groupBy);
     if (q.dateBucket && g.type !== 'date') invalid('Agrupamento por período só vale para colunas de data.');
-    select.push(q.dateBucket ? `substr(json_extract(data, ?), 1, ${BUCKET_LEN[q.dateBucket]}) AS g` : 'json_extract(data, ?) AS g');
-    selectParams.push(jsonPath(g.name));
+    const expr = valueExpr(g, p);
+    // Booleanos voltam como 'true'/'false' para ficarem legíveis no gráfico.
+    select.push(q.dateBucket ? `left(${expr}, ${BUCKET_LEN[q.dateBucket]}) AS g` : g.type === 'boolean' ? `${expr}::text AS g` : `${expr} AS g`);
     resultCols.push({ key: 'group', label: g.name });
   }
 
   q.metrics.forEach((m, i) => {
     if (m.op === 'count') {
-      if (m.column) {
-        col(m.column);
-        select.push(`COUNT(json_extract(data, ?)) AS m${i}`);
-        selectParams.push(jsonPath(m.column));
-      } else select.push(`COUNT(*) AS m${i}`);
+      if (m.column) select.push(`COUNT(${valueExpr(col(m.column), p)})::int AS m${i}`);
+      else select.push(`COUNT(*)::int AS m${i}`);
     } else {
       if (!m.column) invalid(`A métrica "${m.op}" precisa de uma coluna.`);
       const c = col(m.column);
       const numericOnly = m.op === 'sum' || m.op === 'avg';
       if (numericOnly ? c.type !== 'number' : c.type !== 'number' && c.type !== 'date')
         invalid(`"${METRIC_LABEL[m.op]}" não se aplica à coluna "${c.name}" (${c.type}).`);
-      select.push(`${m.op.toUpperCase()}(json_extract(data, ?)) AS m${i}`);
-      selectParams.push(jsonPath(c.name));
+      select.push(`${m.op.toUpperCase()}(${valueExpr(c, p)}) AS m${i}`);
     }
     resultCols.push({ key: `m${i}`, label: m.column ? `${METRIC_LABEL[m.op]} de ${m.column}` : 'Contagem de linhas' });
   });
 
-  const where: string[] = ['dataset_id = ?'];
-  const whereParams: unknown[] = [datasetId];
+  const where: string[] = [`dataset_id = ${p.add(datasetId)}`];
   for (const f of q.filters) {
     const c = col(f.column);
-    const expr = 'json_extract(data, ?)';
-    whereParams.push(jsonPath(c.name));
-    if (f.op === 'empty') where.push(`${expr} IS NULL`);
-    else if (f.op === 'not_empty') where.push(`${expr} IS NOT NULL`);
-    else {
-      if (f.value === undefined) invalid(`O filtro em "${c.name}" precisa de um valor.`);
-      if (f.op === 'contains') {
-        where.push(`instr(lower(CAST(${expr} AS TEXT)), lower(?)) > 0`);
-        whereParams.push(String(f.value));
-      } else {
-        where.push(`${expr} ${OP_SQL[f.op]} ?`);
-        whereParams.push(coerceValue(f.value, c));
-      }
+    if (f.op === 'empty' || f.op === 'not_empty') {
+      where.push(`(data ->> ${p.add(c.name)}::text) IS ${f.op === 'empty' ? '' : 'NOT '}NULL`);
+      continue;
+    }
+    if (f.value === undefined) invalid(`O filtro em "${c.name}" precisa de um valor.`);
+    if (f.op === 'contains') {
+      where.push(`strpos(lower(data ->> ${p.add(c.name)}::text), lower(${p.add(String(f.value))}::text)) > 0`);
+    } else {
+      const expr = valueExpr(c, p);
+      where.push(`${expr} ${OP_SQL[f.op]} ${p.add(coerceValue(f.value, c))}`);
     }
   }
 
   let sql = `SELECT ${select.join(', ')} FROM dataset_rows WHERE ${where.join(' AND ')}`;
-  if (q.groupBy) sql += ' GROUP BY g';
+  if (q.groupBy) sql += ' GROUP BY 1';
   if (q.sort) {
     if (q.sort.by === 'group' && !q.groupBy) invalid('Não há agrupamento para ordenar.');
     if (q.sort.by !== 'group' && Number(q.sort.by.slice(1)) >= q.metrics.length) invalid('Ordenação por métrica inexistente.');
-    sql += ` ORDER BY ${q.sort.by === 'group' ? 'g' : q.sort.by} ${q.sort.dir === 'asc' ? 'ASC' : 'DESC'}`;
-  } else if (q.groupBy) sql += ' ORDER BY g ASC';
-  sql += ' LIMIT ?';
+    // Vazios primeiro no crescente e por último no decrescente, como em planilhas.
+    sql += ` ORDER BY ${q.sort.by === 'group' ? 'g' : q.sort.by} ${q.sort.dir === 'asc' ? 'ASC NULLS FIRST' : 'DESC NULLS LAST'}`;
+  } else if (q.groupBy) sql += ' ORDER BY g ASC NULLS FIRST';
+  sql += ` LIMIT ${p.add(q.limit)}`;
 
-  return { sql, params: [...selectParams, ...whereParams, q.limit], columns: resultCols };
+  return { sql, params: p.values, columns: resultCols };
 }
 
-function coerceValue(v: string | number | boolean, c: ColumnProfile): string | number {
+function coerceValue(v: string | number | boolean, c: ColumnProfile): string | number | boolean {
   if (c.type === 'number') {
     const n = typeof v === 'number' ? v : Number(String(v).replace(',', '.'));
     if (!Number.isFinite(n)) invalid(`"${v}" não é um número válido para "${c.name}".`);
     return n;
   }
-  // JSON true/false vira 1/0 no json_extract do SQLite.
-  if (c.type === 'boolean') return v === true || v === 'true' || v === 1 ? 1 : 0;
+  if (c.type === 'boolean') return v === true || v === 'true' || v === 1;
   return String(v);
 }
 
-export function runQuery(db: DB, datasetId: string, columns: ColumnProfile[], q: Query): QueryResult {
+export async function runQuery(db: DB, datasetId: string, columns: ColumnProfile[], q: Query): Promise<QueryResult> {
   const { sql, params, columns: resultCols } = buildQuery(datasetId, columns, q);
-  const raw = db.prepare(sql).all(...(params as (string | number)[])) as Record<string, unknown>[];
-  // O SQLite devolve booleanos do JSON como 1/0; o resultado volta como texto legível.
-  const groupIsBool = q.groupBy !== undefined && columns.find((c) => c.name === q.groupBy)?.type === 'boolean';
+  const raw = await db.query(sql, params);
   const rows = raw.map((r) => {
     const out: Row = {};
-    if ('g' in r) out.group = groupIsBool && r.g !== null ? (Number(r.g) ? 'true' : 'false') : normalize(r.g);
+    if ('g' in r) out.group = normalize(r.g);
     q.metrics.forEach((_, i) => (out[`m${i}`] = normalize(r[`m${i}`])));
     return out;
   });

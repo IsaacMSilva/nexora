@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express';
 import type { DB } from '../db.ts';
 import { HttpError } from '../errors.ts';
-import { findSessionUser, SESSION_COOKIE, type SessionUser } from '../auth/sessions.ts';
+import { findSessionUser, type SessionUser } from '../auth/sessions.ts';
 
 declare global {
   namespace Express {
@@ -12,10 +12,14 @@ declare global {
 }
 
 /** Carrega o usuário da sessão (se houver) em req.user. */
-export const loadUser = (db: DB): RequestHandler => (req, _res, next) => {
-  const token = req.cookies?.[SESSION_COOKIE];
-  if (typeof token === 'string' && token.length > 0 && token.length < 200) req.user = findSessionUser(db, token);
-  next();
+export const loadUser = (db: DB, cookieName: string): RequestHandler => async (req, _res, next) => {
+  try {
+    const token = req.cookies?.[cookieName];
+    if (typeof token === 'string' && token.length > 0 && token.length < 200) req.user = await findSessionUser(db, token);
+    next();
+  } catch (err) {
+    next(err);
+  }
 };
 
 export const requireAuth: RequestHandler = (req, _res, next) => {

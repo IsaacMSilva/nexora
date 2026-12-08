@@ -26,6 +26,8 @@ jobs:
         run: npm test
       - name: Build do front-end
         run: npm run build
+      - name: Pacote da Vercel (front + função da API)
+        run: npm run build:vercel
 
   docker:
     runs-on: ubuntu-latest

@@ -1,0 +1,10 @@
+# Nunca enviar segredos, dados locais nem dependências para o build da Vercel
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+data
+coverage
+docs
+*.log

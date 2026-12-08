@@ -3,11 +3,12 @@ import multer from 'multer';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { Config } from '../config.ts';
-import { transaction, type DB } from '../db.ts';
+import type { DB } from '../db.ts';
 import { HttpError, notFound } from '../errors.ts';
 import { currentUser } from '../middleware/auth.ts';
+import { limiter } from '../middleware/rateLimit.ts';
 import { parseFile } from '../analytics/csv.ts';
-import { isSpreadsheet } from '../analytics/spreadsheet.ts';
+import { assertFileContent, isSpreadsheet } from '../analytics/spreadsheet.ts';
 import type { ColumnProfile } from '../analytics/profile.ts';
 import { querySchema, runQuery, type QueryResult } from '../analytics/query.ts';
 
@@ -25,8 +26,8 @@ interface DatasetRow {
   name: string;
   filename: string;
   row_count: number;
-  columns: string;
-  created_at: string;
+  columns: ColumnProfile[] | string;
+  created_at: Date | string;
 }
 
 const toRecord = (r: DatasetRow): DatasetRecord => ({
@@ -34,20 +35,23 @@ const toRecord = (r: DatasetRow): DatasetRecord => ({
   name: r.name,
   filename: r.filename,
   rowCount: Number(r.row_count),
-  columns: JSON.parse(r.columns),
-  createdAt: r.created_at,
+  columns: typeof r.columns === 'string' ? JSON.parse(r.columns) : r.columns,
+  createdAt: new Date(r.created_at).toISOString(),
 });
 
+const uuid = z.string().uuid();
+
 /** Busca um dataset garantindo que pertence ao usuário (404 em vez de 403 para não revelar que existe). */
-export function getOwnedDataset(db: DB, userId: number, id: string): DatasetRecord {
-  const row = db.prepare('SELECT * FROM datasets WHERE id = ? AND user_id = ?').get(id, userId) as DatasetRow | undefined;
+export async function getOwnedDataset(db: DB, userId: number, id: string): Promise<DatasetRecord> {
+  if (!uuid.safeParse(id).success) throw notFound('Dataset');
+  const row = await db.one<DatasetRow>('SELECT * FROM datasets WHERE id = $1 AND user_id = $2', [id, userId]);
   if (!row) throw notFound('Dataset');
   return toRecord(row);
 }
 
 const renameSchema = z.object({ name: z.string().trim().min(1).max(120) });
 const pageSchema = z.object({
-  offset: z.coerce.number().int().min(0).default(0),
+  offset: z.coerce.number().int().min(0).max(1_000_000).default(0),
   limit: z.coerce.number().int().min(1).max(200).default(50),
 });
 
@@ -69,82 +73,108 @@ export function fixFilename(name: string): string {
   return decoded.includes('�') ? name : decoded;
 }
 
+/** Remove caracteres de controle e separadores de caminho do nome guardado (o arquivo em si nunca vai para o disco). */
+const safeName = (name: string) => name.replace(/[\u0000-\u001f\u007f/\\]/g, '_').trim().slice(0, 200) || 'arquivo';
+
 export function toCsv(result: QueryResult): string {
   const lines = [result.columns.map((c) => csvCell(c.label)).join(',')];
   for (const row of result.rows) lines.push(result.columns.map((c) => csvCell(row[c.key])).join(','));
   return lines.join('\r\n') + '\r\n';
 }
 
+// Linhas gravadas por comando: poucas idas ao banco mesmo com 100 mil linhas.
+const INSERT_CHUNK = 2000;
+
 export function datasetRoutes(db: DB, config: Config) {
   const router = Router();
+  const test = config.NODE_ENV === 'test';
+  const byUser = (req: Express.Request) => `usuario:${req.user?.id}`;
+  const uploadLimit = limiter(db, { name: 'upload', windowMs: 60 * 60_000, limit: test ? 1000 : 30, key: byUser, message: 'Limite de envios por hora atingido. Tente mais tarde.' });
+  const queryLimit = limiter(db, { name: 'query', windowMs: 10 * 60_000, limit: test ? 1000 : 600, key: byUser, message: 'Muitas consultas seguidas. Aguarde alguns minutos.' });
+
   const upload = multer({
-    storage: multer.memoryStorage(),
-    limits: { fileSize: config.MAX_UPLOAD_MB * 1024 * 1024, files: 1 },
+    storage: multer.memoryStorage(), // o arquivo fica só na memória e é descartado depois da leitura
+    limits: { fileSize: config.MAX_UPLOAD_MB * 1024 * 1024, files: 1, fields: 5, fieldSize: 1024, parts: 7 },
     fileFilter: (_req, file, cb) => {
       if (/\.(csv|tsv|txt)$/i.test(file.originalname) || isSpreadsheet(file.originalname)) cb(null, true);
       else cb(new HttpError(400, 'invalid_file', 'Envie uma planilha do Excel (.xlsx, .xls, .xlsb, .xlsm), do LibreOffice (.ods) ou um arquivo .csv, .tsv ou .txt.'));
     },
   });
 
-  router.get('/', (req, res) => {
-    const rows = db
-      .prepare('SELECT * FROM datasets WHERE user_id = ? ORDER BY created_at DESC')
-      .all(currentUser(req).id) as unknown as DatasetRow[];
+  router.get('/limits', (_req, res) => {
+    res.json({ maxUploadMb: config.MAX_UPLOAD_MB, maxRows: config.MAX_ROWS });
+  });
+
+  router.get('/', async (req, res) => {
+    const rows = await db.query<DatasetRow>('SELECT * FROM datasets WHERE user_id = $1 ORDER BY created_at DESC', [currentUser(req).id]);
     res.json({ datasets: rows.map(toRecord).map(({ columns, ...d }) => ({ ...d, columnCount: columns.length })) });
   });
 
-  router.post('/', upload.single('file'), (req, res) => {
+  router.post('/', uploadLimit, upload.single('file'), async (req, res) => {
     const user = currentUser(req);
     if (!req.file) throw new HttpError(400, 'missing_file', 'Selecione uma planilha ou um arquivo CSV.');
-    req.file.originalname = fixFilename(req.file.originalname);
-    const { columns, rows, sheet } = parseFile(req.file.buffer, req.file.originalname, config.MAX_ROWS);
-    const filename = req.file.originalname.slice(0, 200);
+    // Teto por conta para o armazenamento não ser esgotado por um único usuário.
+    const count = await db.one<{ n: number }>('SELECT COUNT(*)::int AS n FROM datasets WHERE user_id = $1', [user.id]);
+    if (Number(count?.n) >= config.MAX_DATASETS) {
+      throw new HttpError(400, 'limit_reached', `Limite de ${config.MAX_DATASETS} datasets por conta. Exclua algum para enviar outro.`);
+    }
+    const filename = safeName(fixFilename(req.file.originalname));
+    assertFileContent(req.file.buffer, filename);
+    const { columns, rows, sheet } = parseFile(req.file.buffer, filename, config.MAX_ROWS);
     const name = (typeof req.body?.name === 'string' && req.body.name.trim()) || filename.replace(/\.[^.]+$/, '');
     const id = randomUUID();
 
-    transaction(db, () => {
-      db.prepare('INSERT INTO datasets (id, user_id, name, filename, row_count, columns) VALUES (?, ?, ?, ?, ?, ?)').run(
+    await db.transaction(async (tx) => {
+      await tx.query('INSERT INTO datasets (id, user_id, name, filename, row_count, columns) VALUES ($1, $2, $3, $4, $5, $6)', [
         id, user.id, name.slice(0, 120), filename, rows.length, JSON.stringify(columns),
-      );
-      const insert = db.prepare('INSERT INTO dataset_rows (dataset_id, idx, data) VALUES (?, ?, ?)');
-      rows.forEach((r, i) => insert.run(id, i, JSON.stringify(r)));
+      ]);
+      for (let start = 0; start < rows.length; start += INSERT_CHUNK) {
+        await tx.query(
+          `INSERT INTO dataset_rows (dataset_id, idx, data)
+           SELECT $1, $2 + (t.ord - 1)::int, t.elem FROM jsonb_array_elements($3::jsonb) WITH ORDINALITY AS t(elem, ord)`,
+          [id, start, JSON.stringify(rows.slice(start, start + INSERT_CHUNK))],
+        );
+      }
     });
     req.log?.info({ datasetId: id, rows: rows.length, columns: columns.length, sheet }, 'dataset importado');
-    res.status(201).json({ dataset: getOwnedDataset(db, user.id, id) });
+    res.status(201).json({ dataset: await getOwnedDataset(db, user.id, id) });
   });
 
-  router.get('/:id', (req, res) => {
-    res.json({ dataset: getOwnedDataset(db, currentUser(req).id, req.params.id) });
+  router.get('/:id', async (req, res) => {
+    res.json({ dataset: await getOwnedDataset(db, currentUser(req).id, req.params.id) });
   });
 
-  router.patch('/:id', (req, res) => {
+  router.patch('/:id', async (req, res) => {
     const user = currentUser(req);
-    getOwnedDataset(db, user.id, req.params.id);
+    await getOwnedDataset(db, user.id, req.params.id);
     const { name } = renameSchema.parse(req.body);
-    db.prepare('UPDATE datasets SET name = ? WHERE id = ?').run(name, req.params.id);
-    res.json({ dataset: getOwnedDataset(db, user.id, req.params.id) });
+    await db.query('UPDATE datasets SET name = $1 WHERE id = $2 AND user_id = $3', [name, req.params.id, user.id]);
+    res.json({ dataset: await getOwnedDataset(db, user.id, req.params.id) });
   });
 
-  router.delete('/:id', (req, res) => {
+  router.delete('/:id', async (req, res) => {
     const user = currentUser(req);
-    getOwnedDataset(db, user.id, req.params.id);
-    db.prepare('DELETE FROM datasets WHERE id = ?').run(req.params.id);
+    await getOwnedDataset(db, user.id, req.params.id);
+    await db.query('DELETE FROM datasets WHERE id = $1 AND user_id = $2', [req.params.id, user.id]);
     res.status(204).end();
   });
 
-  router.get('/:id/rows', (req, res) => {
-    const ds = getOwnedDataset(db, currentUser(req).id, req.params.id);
+  router.get('/:id/rows', async (req, res) => {
+    const ds = await getOwnedDataset(db, currentUser(req).id, req.params.id);
     const { offset, limit } = pageSchema.parse(req.query);
-    const rows = db
-      .prepare('SELECT data FROM dataset_rows WHERE dataset_id = ? AND idx >= ? ORDER BY idx LIMIT ?')
-      .all(ds.id, offset, limit) as { data: string }[];
-    res.json({ total: ds.rowCount, offset, limit, rows: rows.map((r) => JSON.parse(r.data)) });
+    const rows = await db.query<{ data: Record<string, unknown> }>(
+      'SELECT data FROM dataset_rows WHERE dataset_id = $1 AND idx >= $2 ORDER BY idx LIMIT $3',
+      [ds.id, offset, limit],
+    );
+    // O JSONB do Postgres não guarda a ordem das chaves; devolve na ordem das colunas.
+    const names = ds.columns.map((c) => c.name);
+    res.json({ total: ds.rowCount, offset, limit, rows: rows.map((r) => Object.fromEntries(names.map((n) => [n, r.data[n] ?? null]))) });
   });
 
-  router.post('/:id/query', (req, res) => {
-    const ds = getOwnedDataset(db, currentUser(req).id, req.params.id);
+  router.post('/:id/query', queryLimit, async (req, res) => {
+    const ds = await getOwnedDataset(db, currentUser(req).id, String(req.params.id));
     const query = querySchema.parse(req.body);
-    const result = runQuery(db, ds.id, ds.columns, query);
+    const result = await runQuery(db, ds.id, ds.columns, query);
     if (req.query.format === 'csv') {
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', 'attachment; filename="nexora-consulta.csv"');

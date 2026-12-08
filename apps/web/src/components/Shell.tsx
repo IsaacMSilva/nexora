@@ -2,19 +2,20 @@ import { useState, type ReactNode } from 'react';
 import type { DashboardSummary, DatasetSummary, User } from '../types';
 import { linkProps, type Route } from '../router';
 import { Logo } from '../pages/Auth';
-import { Icon } from './ui';
+import { Dialog, Icon } from './ui';
 
 interface Props {
   user: User;
   route: Route;
   datasets: DatasetSummary[];
   dashboards: DashboardSummary[];
-  onLogout: () => void;
+  onLogout: (everywhere: boolean) => void;
   children: ReactNode;
 }
 
 export function Shell({ user, route, datasets, dashboards, onLogout, children }: Props) {
   const [open, setOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const active = (name: string, id?: string) => route.name === name && (!id || ('id' in route && route.id === id));
   return (
     <div className="shell">
@@ -63,9 +64,16 @@ export function Shell({ user, route, datasets, dashboards, onLogout, children }:
             {user.name}
             <small>{user.email}</small>
           </span>
-          <button className="icon-btn" onClick={onLogout} aria-label="Sair" title="Sair"><Icon name="out" /></button>
+          <button className="icon-btn" onClick={() => setLeaving(true)} aria-label="Sair" title="Sair"><Icon name="out" /></button>
         </div>
       </nav>
+      <Dialog open={leaving} onClose={() => setLeaving(false)} title="Sair da conta">
+        <p className="dialog-text">Sair só deste aparelho ou de todos? Use "todos" se você entrou num computador que não é seu ou desconfia que alguém acessou sua conta.</p>
+        <div className="dialog-actions">
+          <button className="btn" onClick={() => onLogout(true)}>Sair de todos os aparelhos</button>
+          <button className="btn btn-primary" onClick={() => onLogout(false)}>Sair deste aparelho</button>
+        </div>
+      </Dialog>
       {open && <div className="rail-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />}
       <main id="main" className="content" tabIndex={-1} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>{children}</main>
     </div>
